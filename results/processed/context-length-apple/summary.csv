@@ -1,0 +1,4 @@
+experiment_id,backend,model_id,quant_bits,prompt_id,requested_input_tokens,successful_measured_runs,ttft_ms_median,decode_tps_client_median,e2e_latency_ms_median,backend_memory_peak_bytes_median
+context-length-apple,mlx,Qwen/Qwen3-8B,4,ctx-128,128,10,55.1778745,108.30250032043399,656.0112295,5104184012.0
+context-length-apple,mlx,Qwen/Qwen3-8B,4,ctx-2048,2048,10,636.3691045,100.49353366689655,1360.549813,5609523252.0
+context-length-apple,mlx,Qwen/Qwen3-8B,4,ctx-8192,8192,10,3033.0530415000003,85.26385282022459,3866.5300625,6469478440.0

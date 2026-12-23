@@ -1,0 +1,30 @@
+experiment_id: model-scaling-apple
+backend: mlx
+warmup_count: 2
+measurement_count: 10
+concurrency: 1
+temperature: 0.0
+seed: 0
+max_tokens: 128
+enable_thinking: false
+output_dir: results
+models:
+  - model_id: Qwen/Qwen3-8B
+    revision: "b968826d9c46dd6066d109eabc6255188de91218"
+    local_path: models/Qwen3-8B-mlx-4bit
+    tokenizer_id: Qwen/Qwen3-8B
+    quant_method: mlx-affine
+    quant_bits: 4
+    quant_group_size: 64
+    compute_dtype: bfloat16
+  - model_id: Qwen/Qwen3-14B
+    revision: "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    local_path: models/Qwen3-14B-mlx-4bit
+    tokenizer_id: Qwen/Qwen3-14B
+    quant_method: mlx-affine
+    quant_bits: 4
+    quant_group_size: 64
+    compute_dtype: bfloat16
+prompts:
+  - prompt_id: ctx-2048
+    target_input_tokens: 2048

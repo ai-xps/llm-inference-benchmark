@@ -1,0 +1,25 @@
+# Pinned open-weight models. Revisions are immutable commit hashes.
+# Licences are recorded here and checked again after download.
+
+smoke:
+  model_id: Qwen/Qwen2.5-1.5B-Instruct
+  revision: "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  licence: Apache-2.0
+  source_dir: models/Qwen2.5-1.5B-Instruct
+  mlx_4bit_dir: models/Qwen2.5-1.5B-Instruct-mlx-4bit
+
+core:
+  model_id: Qwen/Qwen3-8B
+  revision: "b968826d9c46dd6066d109eabc6255188de91218"
+  licence: Apache-2.0
+  source_dir: models/Qwen3-8B
+  mlx_bf16_dir: models/Qwen3-8B-mlx-bf16
+  mlx_8bit_dir: models/Qwen3-8B-mlx-8bit
+  mlx_4bit_dir: models/Qwen3-8B-mlx-4bit
+
+scaling:
+  model_id: Qwen/Qwen3-14B
+  revision: "40c069824f4251a91eefaf281ebe4c544efd3e18"
+  licence: Apache-2.0
+  source_dir: models/Qwen3-14B
+  mlx_4bit_dir: models/Qwen3-14B-mlx-4bit

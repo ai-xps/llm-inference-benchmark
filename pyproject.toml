@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inference-bench"
+version = "0.1.0"
+description = "Reproducible cross-platform LLM inference benchmark for Apple Silicon and non-Apple hardware."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Dr An Te" }]
+dependencies = [
+    "huggingface-hub>=0.27",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "psutil>=6.0",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+    "typer>=0.15",
+]
+
+[project.optional-dependencies]
+apple = [
+    "mlx>=0.22",
+    "mlx-lm>=0.22",
+]
+cpu = [
+    "accelerate>=1.0",
+    "torch>=2.4",
+    "transformers>=4.51",
+]
+cuda = [
+    "accelerate>=1.0",
+    "bitsandbytes>=0.44",
+    "torch>=2.4",
+    "transformers>=4.51",
+]
+vllm = [
+    "vllm>=0.6",
+]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[project.scripts]
+inference-bench = "inference_bench.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/ai-xps/llm-inference-benchmark"
+Repository = "https://github.com/ai-xps/llm-inference-benchmark"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "integration: hardware or model-weight dependent tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/inference_bench/cli.py" = ["B008"]

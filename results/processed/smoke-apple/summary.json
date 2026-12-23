@@ -1,0 +1,132 @@
+{
+  "record_count": 4,
+  "warmup_records": 2,
+  "failed_measured_runs": [],
+  "groups": [
+    {
+      "experiment_id": "smoke-apple",
+      "backend": "mlx",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "quant_bits": 4,
+      "prompt_id": "smoke-128",
+      "requested_input_tokens": 128,
+      "successful_measured_runs": 2,
+      "run_ids": [
+        "e41c8470599243b0afb3cdab14c0fa79",
+        "894b8fe369ff498d857765d8f3623769"
+      ],
+      "metrics": {
+        "ttft_ms": {
+          "n": 2,
+          "mean": 17.0495625,
+          "median": 17.0495625,
+          "p50": 17.0495625,
+          "p95": 17.20006815,
+          "stdev": 0.23649681271530945,
+          "min": 16.882334,
+          "max": 17.216791,
+          "iqr": 0.16722850000000022,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "prefill_tps_runtime": {
+          "n": 2,
+          "mean": 7724.615234623645,
+          "median": 7724.615234623645,
+          "p50": 7724.615234623645,
+          "p95": 7794.388112719088,
+          "stdev": 109.63750054264416,
+          "min": 7647.089814517598,
+          "max": 7802.140654729693,
+          "iqr": 77.52542010604793,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "decode_tps_client": {
+          "n": 2,
+          "mean": 369.42121571157634,
+          "median": 369.42121571157634,
+          "p50": 369.42121571157634,
+          "p95": 374.1314424010436,
+          "stdev": 7.401407184551515,
+          "min": 364.18763050105713,
+          "max": 374.65480092209555,
+          "iqr": 5.233585210519209,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "decode_tps_runtime": {
+          "n": 2,
+          "mean": 381.27956206083167,
+          "median": 381.27956206083167,
+          "p50": 381.27956206083167,
+          "p95": 386.1745525828812,
+          "stdev": 7.691735537744622,
+          "min": 375.8406837029989,
+          "max": 386.71844041866444,
+          "iqr": 5.4388783578327775,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "e2e_latency_ms": {
+          "n": 2,
+          "mean": 100.9814585,
+          "median": 100.9814585,
+          "p50": 100.9814585,
+          "p95": 101.90110865,
+          "stdev": 1.4450907941871676,
+          "min": 99.959625,
+          "max": 102.003292,
+          "iqr": 1.0218335000000138,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "load_time_ms": {
+          "n": 2,
+          "mean": 375.331625,
+          "median": 375.331625,
+          "p50": 375.331625,
+          "p95": 375.331625,
+          "stdev": 0.0,
+          "min": 375.331625,
+          "max": 375.331625,
+          "iqr": 0.0,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "process_rss_peak_bytes": {
+          "n": 2,
+          "mean": 1416912896.0,
+          "median": 1416912896.0,
+          "p50": 1416912896.0,
+          "p95": 1416920268.8,
+          "stdev": 11585.237502960395,
+          "min": 1416904704.0,
+          "max": 1416921088.0,
+          "iqr": 8192.0,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "backend_memory_peak_bytes": {
+          "n": 2,
+          "mean": 1253224204.0,
+          "median": 1253224204.0,
+          "p50": 1253224204.0,
+          "p95": 1253224204.0,
+          "stdev": 0.0,
+          "min": 1253224204.0,
+          "max": 1253224204.0,
+          "iqr": 0.0,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        }
+      },
+      "memory_label": "MLX allocator memory on unified memory (not dedicated VRAM)"
+    }
+  ],
+  "notes": [
+    "Warm-up records are excluded from summary statistics.",
+    "Missing metrics remain absent from summaries rather than being treated as zero.",
+    "p95 from ten or fewer runs is exploratory."
+  ]
+}

@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+
+# Local environments and secrets
+.env
+.env.*
+!.env.example
+
+# Model weights and converted artefacts
+models/**
+!models/.gitkeep
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.npz
+
+# Hugging Face caches if created inside the repo
+.cache/
+huggingface/
+
+# OS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+
+# kombai design scratch
+.kombai/

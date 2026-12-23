@@ -1,0 +1,2 @@
+experiment_id,backend,model_id,quant_bits,prompt_id,requested_input_tokens,successful_measured_runs,ttft_ms_median,decode_tps_client_median,e2e_latency_ms_median,backend_memory_peak_bytes_median
+smoke-apple,mlx,Qwen/Qwen2.5-1.5B-Instruct,4,smoke-128,128,2,17.0495625,369.42121571157634,100.9814585,1253224204.0
