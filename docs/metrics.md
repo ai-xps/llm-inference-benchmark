@@ -19,4 +19,6 @@ Prefill is never derived from TTFT. TTFT includes runtime overhead beyond prompt
 
 On Apple Silicon, `mx.get_peak_memory()` is not OS footprint. Active, cache and peak allocator values are recorded separately. None of these counters is dedicated VRAM.
 
-CUDA work is synchronised before and after timed device operations.
+CUDA work is synchronised before and after timed device operations. CUDA and MLX peak counters are reset before each request so the recorded peak is per request, not an accumulation from model load.
+
+Transformers client decode uses token-id events. A text chunk is not treated as a token. If only chunks are observed, client decode throughput is null.

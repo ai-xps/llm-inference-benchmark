@@ -3,8 +3,8 @@
 This report is generated only from append-only JSONL measurements.
 It is a local systems benchmark, not a production serving claim.
 
-- Raw records: 76
-- Warm-up records excluded from statistics: 14
+- Raw records: 90
+- Warm-up records excluded from statistics: 20
 - Failed measured runs: 0
 
 ## Groups
@@ -79,6 +79,46 @@ It is a local systems benchmark, not a production serving claim.
 - Median peak backend memory (bytes): 1253224204.0000 (n=2)
 - Run IDs: e41c8470599243b0afb3cdab14c0fa79, 894b8fe369ff498d857765d8f3623769
 
+### smoke-cpu / cpu / Qwen/Qwen2.5-1.5B-Instruct / 16 bit / smoke-128
+
+- Successful measured runs: 2
+- Memory label: Process RSS on host RAM
+- Median TTFT (ms): 14356.2963 (n=2)
+- Median client decode (tokens/s): 2.1748 (n=2)
+- Median end-to-end latency (ms): 28611.7174 (n=2)
+- Median peak backend memory (bytes): unavailable
+- Run IDs: 97e59dc8707c4d8fa4532acb315e28d3, fba3aac6b7204f8b991d69da3a5b7bf2
+
+### smoke-cuda / transformers / Qwen/Qwen2.5-1.5B-Instruct / 16 bit / smoke-128
+
+- Successful measured runs: 2
+- Memory label: CUDA allocated/reserved memory (device VRAM)
+- Median TTFT (ms): 135.1195 (n=2)
+- Median client decode (tokens/s): 18.1143 (n=2)
+- Median end-to-end latency (ms): 1865.0768 (n=2)
+- Median peak backend memory (bytes): 3108050432.0000 (n=2)
+- Run IDs: 16b053b5d51d4f399010074317f36360, 81fa7bdbfbb74336b110119bb283e907
+
+### smoke-cuda-8b-int8 / transformers / Qwen/Qwen3-8B / 8 bit / smoke-128
+
+- Successful measured runs: 2
+- Memory label: CUDA allocated/reserved memory (device VRAM)
+- Median TTFT (ms): 331.2440 (n=2)
+- Median client decode (tokens/s): 4.3132 (n=2)
+- Median end-to-end latency (ms): 7522.3244 (n=2)
+- Median peak backend memory (bytes): 9621689344.0000 (n=2)
+- Run IDs: 46f7eb9273f2408e890b3a5edeba3083, ea914fd3258d4575bbcb9f9a32cbb63e
+
+### smoke-cuda-8b-nf4 / transformers / Qwen/Qwen3-8B / 4 bit / smoke-128
+
+- Successful measured runs: 2
+- Memory label: CUDA allocated/reserved memory (device VRAM)
+- Median TTFT (ms): 777.0573 (n=2)
+- Median client decode (tokens/s): 9.0122 (n=2)
+- Median end-to-end latency (ms): 4218.1054 (n=2)
+- Median peak backend memory (bytes): 6232936448.0000 (n=2)
+- Run IDs: 2ef8c269ee1b4e919a1f81a4040b15d2, 93a592f7f8f443b985758fb8e0443eb9
+
 ## Recommendations
 
 ### context-length-apple
@@ -124,6 +164,7 @@ It is a local systems benchmark, not a production serving claim.
 - MLX 4-bit and bitsandbytes 4-bit are implementation-specific and only indicatively comparable.
 - Ten measured runs do not support production tail-latency claims.
 - Prefill throughput is reported only when the runtime exposes a defensible prompt interval.
-- NVIDIA, ROCm and vLLM hardware validation remain pending unless this report contains those backends.
+- A backend is hardware-validated only when this report contains successful measured records from it.
+- ROCm and vLLM remain pending unless those backends appear in the raw records.
 
-Backends present in raw records: mlx.
+Backends present in raw records: cpu, mlx, transformers.

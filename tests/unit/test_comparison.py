@@ -33,6 +33,14 @@ def test_indicative_when_quant_runtime_differs() -> None:
     assert result["memory_comparable"] is False
 
 
+def test_controlled_cross_runtime_for_unquantised_bf16() -> None:
+    left = _run(quant_method="none", quant_bits=16, quant_group_size=None)
+    right = _run(run_id="b", backend="transformers", quant_method="none", quant_bits=16, quant_group_size=None)
+    result = compare_runs(left, right)
+    assert result["eligibility"] == "controlled_cross_runtime"
+    assert result["memory_comparable"] is False
+
+
 def test_ineligible_when_prompt_differs() -> None:
     result = compare_runs(_run(), _run(run_id="b", prompt_sha256="other"))
     assert result["eligibility"] == "ineligible"
@@ -41,3 +49,5 @@ def test_ineligible_when_prompt_differs() -> None:
 def test_memory_labels_are_backend_specific() -> None:
     assert "VRAM" in memory_metric_label("transformers")
     assert "unified memory" in memory_metric_label("mlx")
+    assert "ROCm" in memory_metric_label("rocm")
+    assert "host RAM" in memory_metric_label("cpu")

@@ -70,8 +70,7 @@ class MlxBackend:
         self._model = loaded_model
         self._tokenizer = tokenizer
         self._loaded_path = str(path)
-        if hasattr(mx, "reset_peak_memory"):
-            mx.reset_peak_memory()
+        self.reset_measurement_stats()
         return LoadResult(
             load_time_ms=elapsed,
             model_size_bytes=directory_size_bytes(str(path)),
@@ -91,9 +90,19 @@ class MlxBackend:
         return apply_chat_template(self._tokenizer, messages, enable_thinking)
 
     def count_tokens(self, text: str) -> int:
+        return len(self.encode_token_ids(text))
+
+    def encode_token_ids(self, text: str) -> list[int]:
         self._require_loaded()
         encoded = self._tokenizer.encode(text)
-        return len(encoded)
+        if hasattr(encoded, "tolist"):
+            encoded = encoded.tolist()
+        return [int(token_id) for token_id in encoded]
+
+    def reset_measurement_stats(self) -> None:
+        mx = self._mx
+        if mx is not None and hasattr(mx, "reset_peak_memory"):
+            mx.reset_peak_memory()
 
     def count_output_tokens(self, text: str) -> int:
         return self.count_tokens(text)
@@ -105,7 +114,9 @@ class MlxBackend:
         max_tokens: int,
         temperature: float,
         seed: int,
+        timeout_s: float | None = None,
     ) -> Iterator[StreamEvent]:
+        del timeout_s
         self._require_loaded()
         mx = self._mx
         if hasattr(mx, "random"):
@@ -122,9 +133,11 @@ class MlxBackend:
             max_tokens=max_tokens,
             sampler=sampler,
         ):
+            token_id = getattr(response, "token", None)
             yield StreamEvent(
                 text=getattr(response, "text", "") or "",
-                token_id=getattr(response, "token", None),
+                token_id=token_id,
+                event_kind="token" if token_id is not None else "chunk",
                 is_final=getattr(response, "finish_reason", None) is not None,
                 finish_reason=getattr(response, "finish_reason", None),
                 runtime_prompt_tokens=_optional_int(getattr(response, "prompt_tokens", None)),

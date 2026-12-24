@@ -1,0 +1,2 @@
+experiment_id,backend,model_id,quant_bits,prompt_id,requested_input_tokens,successful_measured_runs,ttft_ms_median,decode_tps_client_median,e2e_latency_ms_median,backend_memory_peak_bytes_median
+smoke-cuda,transformers,Qwen/Qwen2.5-1.5B-Instruct,16,smoke-128,128,2,135.1194875,18.114329869474737,1865.07676,3108050432.0

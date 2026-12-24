@@ -36,6 +36,15 @@ def test_unpinned_revision_rejected(tmp_path: Path) -> None:
         load_experiment_config(path)
 
 
+def test_cuda_and_cpu_handoff_configs_validate() -> None:
+    assert load_experiment_config(Path("configs/cuda-quick.yaml")).backend == "transformers"
+    assert load_experiment_config(Path("configs/cpu-quick.yaml")).backend == "cpu"
+    cuda_quant = load_experiment_config(Path("benchmarks/cuda_quantisation.yaml"))
+    assert cuda_quant.measurement_count == 30
+    assert cuda_quant.models[2].quant_type == "nf4"
+    assert cuda_quant.models[2].double_quant is True
+
+
 def test_unknown_backend_rejected(tmp_path: Path) -> None:
     payload = yaml.safe_load(Path("configs/quick.yaml").read_text(encoding="utf-8"))
     payload["backend"] = "tpu"

@@ -16,6 +16,7 @@ from typing import Any
 
 import psutil
 
+from inference_bench.provenance import git_state
 from inference_bench.storage import write_json
 
 
@@ -69,6 +70,18 @@ def apple_chip_name() -> str | None:
     return brand
 
 
+def cpu_model() -> str | None:
+    if sys.platform == "darwin":
+        return apple_chip_name()
+    cpuinfo = Path("/proc/cpuinfo")
+    if cpuinfo.is_file():
+        for line in cpuinfo.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.lower().startswith("model name"):
+                return line.split(":", 1)[-1].strip() or None
+    processor = platform.processor()
+    return processor or None
+
+
 def detect_cuda() -> dict[str, Any]:
     info: dict[str, Any] = {
         "torch_importable": False,
@@ -85,7 +98,13 @@ def detect_cuda() -> dict[str, Any]:
         return info
     info["torch_importable"] = True
     info["torch_version"] = getattr(torch, "__version__", None)
+    hip = getattr(getattr(torch, "version", None), "hip", None)
+    info["hip_version"] = hip
     cuda_available = bool(getattr(torch, "cuda", None) and torch.cuda.is_available())
+    if hip:
+        info["cuda_available"] = False
+        info["note"] = "PyTorch HIP/ROCm is present; this host is not labelled NVIDIA CUDA"
+        return info
     info["cuda_available"] = cuda_available
     if not cuda_available:
         return info
@@ -180,7 +199,9 @@ def inspect_environment() -> dict[str, Any]:
         "python_version": sys.version.split()[0],
         "python_executable": Path(sys.executable).name,
         "cpu_count": os.cpu_count(),
+        "cpu_model": cpu_model(),
         "chip": apple_chip_name(),
+        "git": git_state(),
         "memory_total_bytes": int(vm.total),
         "memory_available_bytes": int(vm.available),
         "disk_total_bytes": int(disk.total),
@@ -193,6 +214,8 @@ def inspect_environment() -> dict[str, Any]:
             "transformers": package_version("transformers"),
             "numpy": package_version("numpy"),
             "psutil": package_version("psutil"),
+            "bitsandbytes": package_version("bitsandbytes"),
+            "vllm": package_version("vllm"),
         },
         "neural_accelerator": neural_accelerator_status(os_version, mlx_info),
     }

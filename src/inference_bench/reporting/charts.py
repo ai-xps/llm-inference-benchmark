@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
+
+# Notebook hosts such as Colab set MPLBACKEND to an inline module that this
+# CLI environment does not ship. Force Agg before matplotlib reads that value.
+os.environ["MPLBACKEND"] = "Agg"
 
 import matplotlib
 

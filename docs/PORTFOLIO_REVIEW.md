@@ -26,6 +26,7 @@ Adapters:
 - **MLX** — Apple Silicon unified memory
 - **Transformers CUDA** — used only when a real CUDA device is present
 - **CPU** — Transformers forced onto CPU and labelled CPU
+- **ROCm** — HIP devices labelled ROCm, not NVIDIA CUDA
 - **vLLM** — optional serving path, never started automatically
 
 ## What the latest runs show
@@ -47,7 +48,7 @@ These figures are host-specific. They are not a universal Apple-versus-NVIDIA ra
 - That MLX 4-bit is the same artefact as bitsandbytes 4-bit
 - That Apple unified-memory counters can be plotted as NVIDIA VRAM
 - That ten runs establish a production p95 latency
-- That CUDA, ROCm, or vLLM were hardware-validated on this Mac
+- That CUDA, x86_64 CPU, ROCm, or vLLM were hardware-validated on this Mac
 - That this benchmark evaluates answer quality
 
 ## How to reproduce

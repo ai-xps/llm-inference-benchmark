@@ -28,11 +28,12 @@ Recorded 22–23 December 2026 from real local MLX runs on an Apple M5 Max. Deta
 
 | Track | Result | What it does not mean |
 | --- | --- | --- |
-| Unit tests and Ruff | 36 passed, 4 skipped with reasons; Ruff clean | Not a hardware ranking |
+| Unit tests and Ruff after P2 hardening | 56 passed, 4 skipped with reasons; Ruff clean | Not a hardware ranking |
 | MLX smoke, Qwen2.5-1.5B-Instruct 4-bit | 4/4 records succeeded | Not a core 8B result |
 | Experiment A, Qwen3-8B BF16 / 8-bit / 4-bit, 2048-token prompt | 36/36 records succeeded | Not a quality evaluation |
 | Experiment B, Qwen3-8B 4-bit, 128 / 2048 / 8192 tokens | 36/36 records succeeded | Not a production latency SLO |
-| NVIDIA CUDA, AMD ROCm, vLLM | Code and skip-not-pass tests ship | Not hardware-validated on this Mac |
+| NVIDIA CUDA and x86_64 CPU | Colab Tesla T4 smoke and x86_64 CPU smoke JSONL | Smoke evidence only; 8B BF16 OOM on this T4; see [docs/BLOCKERS.md](docs/BLOCKERS.md) |
+| AMD ROCm and vLLM | Code, handoff scripts, and skip-not-pass tests ship | Still blocked; no AMD or vLLM host |
 
 Ten measured repetitions are exploratory. Apple unified memory is not NVIDIA VRAM. MLX 4-bit is not bitsandbytes 4-bit.
 
@@ -59,8 +60,13 @@ Ten measured repetitions are exploratory. Apple unified memory is not NVIDIA VRA
 10. [docs/troubleshooting.md](docs/troubleshooting.md) — common failures
 11. [docs/decisions/](docs/decisions/) — architecture decision records
 12. [docs/verification.md](docs/verification.md) — pointer to executed evidence
-13. [reports/benchmark_report.md](reports/benchmark_report.md) — generated report and charts
-14. [reports/verification_report.md](reports/verification_report.md) — commands actually executed
+13. [docs/READINESS_AUDIT.md](docs/READINESS_AUDIT.md) — P2.1 host and repository audit
+14. [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) — current track status
+15. [docs/BLOCKERS.md](docs/BLOCKERS.md) — commands and exit codes for unavailable hardware
+16. [docs/NVIDIA_HANDOFF.md](docs/NVIDIA_HANDOFF.md) — CUDA commands for a real NVIDIA host
+17. [reports/benchmark_report.md](reports/benchmark_report.md) — generated report and charts
+18. [reports/verification_report.md](reports/verification_report.md) — original Apple publication evidence
+19. [reports/p2_verification_report.md](reports/p2_verification_report.md) — P2 session evidence
 
 ## Quick start
 
@@ -98,9 +104,10 @@ uv run inference-bench report
 Read [reports/verification_report.md](reports/verification_report.md) for the commands that were actually executed on the publishing host.
 
 - Apple Silicon MLX: validated by real smoke, quantisation, and context-length runs on this M5 Max
-- NVIDIA CUDA: code and mocked timing tests ship; hardware validation stays pending until a real NVIDIA run
-- AMD ROCm and vLLM: detection and adapters ship; they are not claimed as tested without hardware evidence
-- CPU Transformers: the backend is labelled CPU; a CPU generation smoke was not part of the Apple working gate
+- NVIDIA CUDA: Colab Tesla T4 smoke JSONL exists for Qwen2.5-1.5B BF16 and Qwen3-8B NF4/INT8. Qwen3-8B BF16 OOMed on that 15 GB T4. The 30-run core matrix is still pending.
+- AMD ROCm and vLLM: labelled adapters ship; they are not claimed as tested without hardware evidence
+- x86_64 CPU: Colab `x86_64` smoke JSONL exists. This Mac remains arm64 and is not itself an x86_64 baseline.
+- Cross-platform completion is not claimed. See [docs/BLOCKERS.md](docs/BLOCKERS.md)
 
 ## Licence
 

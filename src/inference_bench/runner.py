@@ -21,6 +21,8 @@ from inference_bench.metrics import (
     ttft_ms,
 )
 from inference_bench.prompts import build_prompt_to_token_target
+from inference_bench.provenance import sha256_json, token_ids_sha256
+from inference_bench.quantisation import quantisation_record
 from inference_bench.schemas import ExperimentConfig, ModelSpec, RunRecord
 from inference_bench.storage import (
     append_record,
@@ -50,8 +52,10 @@ def run_experiment(
     batch_id = new_batch_id()
     stamp = utc_stamp()
     jsonl_path = raw_jsonl_path(destination, config.experiment_id, batch_id, stamp)
+    config_payload = config.model_dump(mode="json")
+    config_hash = sha256_json(config_payload)
     config_snapshot = destination / "processed" / config.experiment_id / f"{stamp}_{batch_id}_config.json"
-    write_json(config_snapshot, config.model_dump(mode="json"))
+    write_json(config_snapshot, config_payload)
 
     successes = 0
     failures = 0
@@ -66,6 +70,7 @@ def run_experiment(
                     count_tokens=adapter.count_tokens,
                     enable_thinking=config.enable_thinking,
                 )
+                prompt_token_hash = _prompt_token_hash(adapter, prepared.rendered)
                 total = config.warmup_count + config.measurement_count
                 for index in range(total):
                     warmup = index < config.warmup_count
@@ -81,6 +86,8 @@ def run_experiment(
                         env=env,
                         batch_id=batch_id,
                         config_snapshot_path=str(config_snapshot),
+                        config_sha256=config_hash,
+                        prompt_token_ids_sha256=prompt_token_hash,
                     )
                     append_record(jsonl_path, record)
                     if record.success:
@@ -98,6 +105,7 @@ def run_experiment(
         "successes": successes,
         "failures": failures,
         "backend": config.backend,
+        "config_sha256": config_hash,
     }
     LOGGER.info("experiment finished: %s", summary)
     return summary
@@ -116,16 +124,24 @@ def _run_one(
     env: dict[str, Any],
     batch_id: str,
     config_snapshot_path: str,
+    config_sha256: str,
+    prompt_token_ids_sha256: str | None,
 ) -> RunRecord:
+    reset = getattr(adapter, "reset_measurement_stats", None)
+    if callable(reset):
+        reset()
     rss_before = process_rss_bytes()
     rss_peak = rss_before
     before = adapter.memory_snapshot()
     request_start = now_ns()
     first_token_ns: int | None = None
     last_token_ns: int | None = None
+    first_chunk_ns: int | None = None
     completion_ns: int | None = None
     pieces: list[str] = []
     output_tokens = 0
+    token_events = 0
+    chunk_events = 0
     finish_reason: str | None = None
     runtime_prompt_tokens: int | None = None
     runtime_prompt_tps: float | None = None
@@ -136,12 +152,14 @@ def _run_one(
     success = False
 
     try:
-        for event in adapter.generate_stream(
+        stream = adapter.generate_stream(
             prepared.rendered,
             max_tokens=config.max_tokens,
             temperature=config.temperature,
             seed=config.seed,
-        ):
+            timeout_s=config.request_timeout_s,
+        )
+        for event in stream:
             now = now_ns()
             rss_peak = max(rss_peak, process_rss_bytes())
             if event.runtime_prompt_tokens is not None:
@@ -152,11 +170,15 @@ def _run_one(
                 runtime_generation_tps = event.runtime_generation_tps
             if event.runtime_generation_tokens is not None:
                 runtime_generation_tokens = event.runtime_generation_tokens
-            observed_token = event.token_id is not None or (bool(event.text) and not event.is_final)
-            if observed_token:
+            if event.token_id is not None:
+                token_events += 1
                 if first_token_ns is None:
                     first_token_ns = now
                 last_token_ns = now
+            elif bool(event.text) and not event.is_final:
+                chunk_events += 1
+                if first_chunk_ns is None:
+                    first_chunk_ns = now
             if event.text:
                 pieces.append(event.text)
             if event.is_final:
@@ -167,6 +189,8 @@ def _run_one(
         generated = "".join(pieces)
         if runtime_generation_tokens is not None:
             output_tokens = runtime_generation_tokens
+        elif token_events:
+            output_tokens = token_events
         elif generated:
             output_tokens = adapter.count_output_tokens(generated)
         else:
@@ -179,10 +203,17 @@ def _run_one(
         LOGGER.exception("benchmark request failed")
 
     after = adapter.memory_snapshot()
+    decode_kind = "token" if token_events else ("chunk" if chunk_events else None)
+    ttft_start_token = first_token_ns if first_token_ns is not None else first_chunk_ns
+    client_decode = (
+        decode_tps_client(output_tokens, first_token_ns, last_token_ns) if success and token_events >= 2 else None
+    )
     provenance = {
-        "ttft": "client_observed",
+        "ttft": "client_observed_token" if first_token_ns is not None else (
+            "client_observed_chunk" if first_chunk_ns is not None else "unavailable"
+        ),
         "e2e_latency": "client_observed",
-        "decode_tps_client": "client_observed",
+        "decode_tps_client": "client_observed_token" if client_decode is not None else "unavailable",
         "decode_tps_runtime": "runtime_reported" if runtime_generation_tps else "unavailable",
         "prefill_tps_runtime": (
             "runtime_reported"
@@ -190,7 +221,10 @@ def _run_one(
             else "unavailable"
         ),
         "memory": "backend_and_process",
+        "memory_peak_scope": "per_request_after_reset",
     }
+    git_info = env.get("git") or {}
+    quant = quantisation_record(model)
     return RunRecord(
         run_id=uuid4().hex,
         experiment_id=config.experiment_id,
@@ -202,8 +236,10 @@ def _run_one(
         arch=str(env["arch"]),
         hardware={
             "chip": env.get("chip"),
+            "cpu_model": env.get("cpu_model"),
             "memory_total_bytes": env.get("memory_total_bytes"),
             "cuda": env.get("cuda"),
+            "rocm": env.get("rocm"),
             "mlx": env.get("mlx"),
         },
         backend=config.backend,
@@ -227,13 +263,11 @@ def _run_one(
         max_tokens=config.max_tokens,
         enable_thinking=config.enable_thinking,
         load_time_ms=load_time_ms,
-        ttft_ms=ttft_ms(request_start, first_token_ns) if success else None,
+        ttft_ms=ttft_ms(request_start, ttft_start_token) if success else None,
         prefill_tps_runtime=prefill_tps_runtime(runtime_prompt_tokens, runtime_prompt_tps)
         if success
         else None,
-        decode_tps_client=decode_tps_client(output_tokens, first_token_ns, last_token_ns)
-        if success
-        else None,
+        decode_tps_client=client_decode,
         decode_tps_runtime=decode_tps_runtime(runtime_generation_tps) if success else None,
         e2e_latency_ms=e2e_latency_ms(request_start, completion_ns) if success else None,
         process_rss_before_bytes=rss_before,
@@ -254,4 +288,26 @@ def _run_one(
         config_snapshot_path=config_snapshot_path,
         cpu_percent=after.cpu_percent if after.cpu_percent is not None else before.cpu_percent,
         memory_pressure=after.memory_pressure,
+        git_commit=git_info.get("git_commit"),
+        git_dirty=git_info.get("git_dirty"),
+        config_sha256=config_sha256,
+        prompt_token_ids_sha256=prompt_token_ids_sha256,
+        quant_type=model.quant_type,
+        double_quant=model.double_quant,
+        llm_int8_threshold=model.llm_int8_threshold,
+        quant_config=quant,
+        decode_event_kind=decode_kind,
+        request_timeout_s=config.request_timeout_s,
     )
+
+
+def _prompt_token_hash(adapter: Backend, rendered: str) -> str | None:
+    encode = getattr(adapter, "encode_token_ids", None)
+    if not callable(encode):
+        return None
+    try:
+        token_ids = encode(rendered)
+    except Exception:  # noqa: BLE001 - missing token ids stay null rather than failing the run
+        LOGGER.exception("prompt token-id hash unavailable")
+        return None
+    return token_ids_sha256(list(token_ids))

@@ -1,7 +1,7 @@
 # Verification
 
-The executed commands, versions, and platform status for this publication are recorded in [../reports/verification_report.md](../reports/verification_report.md).
+The original Apple publication evidence is in [../reports/verification_report.md](../reports/verification_report.md).
 
-That report is the evidence page. This file exists so the documentation index has a stable public link.
+The P2 session evidence is in [../reports/p2_verification_report.md](../reports/p2_verification_report.md). Blocker command output is in [BLOCKERS.md](BLOCKERS.md).
 
-A skip is not a pass. NVIDIA CUDA, AMD ROCm, and vLLM remain pending hardware validation on the publishing Mac.
+A skip is not a pass. NVIDIA CUDA and x86_64 CPU smoke JSONL now exist from a Colab T4 VM. AMD ROCm and vLLM remain blocked. The publishing Mac still has no local CUDA or x86_64 CPU.

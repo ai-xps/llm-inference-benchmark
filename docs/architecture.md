@@ -7,6 +7,7 @@ CLI -> validated YAML config -> environment doctor -> shared runner
                                                     |-- MLX backend
                                                     |-- Transformers CUDA backend
                                                     |-- CPU Transformers backend
+                                                    |-- ROCm Transformers backend
                                                     |-- optional vLLM adapter
                                                     v
                                          metrics + memory snapshots
@@ -37,6 +38,7 @@ Main modules:
 - `mlx`: MLX-LM streaming generation on Apple Silicon unified memory
 - `transformers`: Hugging Face Transformers with CUDA synchronisation when `torch.cuda.is_available()` and a real device identity are both true
 - `cpu`: the same Transformers path forced onto CPU and labelled CPU
+- `rocm`: Transformers on a HIP/ROCm device; never labelled NVIDIA CUDA
 - `vllm`: optional serving adapter; never started automatically and never mixed with single-request Transformers results
 
 The fake backend lives in tests and never ships as a claimed hardware result.

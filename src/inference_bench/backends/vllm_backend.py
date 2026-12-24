@@ -36,6 +36,14 @@ class VllmBackend:
                 reason="PyTorch is required to verify CUDA before vLLM serving",
                 device_label="cuda-serving",
             )
+        hip = getattr(getattr(torch, "version", None), "hip", None)
+        if hip:
+            return BackendCapabilities(
+                name=self.name,
+                available=False,
+                reason="vLLM serving in this project is reserved for a verified NVIDIA CUDA host",
+                device_label="cuda-serving",
+            )
         if not torch.cuda.is_available():
             return BackendCapabilities(
                 name=self.name,
@@ -62,6 +70,12 @@ class VllmBackend:
     def unload(self) -> None:
         self._engine = None
 
+    def reset_measurement_stats(self) -> None:
+        return None
+
+    def encode_token_ids(self, text: str) -> list[int]:
+        raise BackendUnavailableError("vLLM backend is not loaded")
+
     def render_chat(self, messages: list[dict[str, str]], enable_thinking: bool) -> str:
         raise BackendUnavailableError("vLLM backend is not loaded")
 
@@ -78,7 +92,9 @@ class VllmBackend:
         max_tokens: int,
         temperature: float,
         seed: int,
+        timeout_s: float | None = None,
     ) -> Iterator[StreamEvent]:
+        del timeout_s
         raise BackendUnavailableError("vLLM backend is not loaded")
         yield StreamEvent()  # pragma: no cover
 

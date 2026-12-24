@@ -12,6 +12,10 @@ uv run inference-bench prepare-models --profile smoke
 
 CUDA is unavailable. Importing PyTorch is not enough. This Mac is expected to report CUDA as unavailable.
 
+## `scripts/run_cpu_x86.sh` exits with status 2
+
+The script refuses any architecture other than `x86_64` or `amd64`. Apple arm64 CPU mode is not an x86_64 baseline.
+
 ## MLX import fails
 
 Use Python 3.12 and install the Apple extra:

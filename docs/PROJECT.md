@@ -48,9 +48,9 @@ The Apple track is complete only when all of the following are true:
 4. After `prepare-models --profile smoke`, a real MLX smoke run writes successful JSONL
 5. After `prepare-models --profile core`, quantisation and context-length experiments complete on Apple Silicon
 6. `inference-bench report` writes charts and Markdown from those JSONL files only
-7. The verification report lists commands, versions, models, captured metrics, null metrics, and pending NVIDIA/ROCm/vLLM hardware
+7. The verification report lists commands, versions, models, captured metrics, null metrics, and pending NVIDIA/ROCm/vLLM/x86_64 hardware
 
-CUDA implementation is working when unit tests and mocked timing tests pass. CUDA is hardware-validated only after a real NVIDIA run.
+CUDA implementation is working when unit tests and mocked timing tests pass. CUDA is hardware-validated only after a real NVIDIA run. Cross-platform completion also requires a real x86_64 CPU generation smoke.
 
 ## Assumptions
 
@@ -69,4 +69,4 @@ CUDA implementation is working when unit tests and mocked timing tests pass. CUD
 
 ## Limitations
 
-See [limitations.md](limitations.md). NVIDIA, ROCm, and vLLM hardware validation remain pending unless a later verification report records those runs.
+See [limitations.md](limitations.md) and [BLOCKERS.md](BLOCKERS.md). NVIDIA, x86_64 CPU, ROCm, and vLLM hardware validation remain blocked unless a later verification report records those runs.

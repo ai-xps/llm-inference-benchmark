@@ -1,0 +1,129 @@
+{
+  "record_count": 4,
+  "warmup_records": 2,
+  "failed_measured_runs": [],
+  "groups": [
+    {
+      "experiment_id": "smoke-cpu",
+      "backend": "cpu",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "quant_bits": 16,
+      "prompt_id": "smoke-128",
+      "requested_input_tokens": 128,
+      "successful_measured_runs": 2,
+      "run_ids": [
+        "97e59dc8707c4d8fa4532acb315e28d3",
+        "fba3aac6b7204f8b991d69da3a5b7bf2"
+      ],
+      "metrics": {
+        "ttft_ms": {
+          "n": 2,
+          "mean": 14356.296252,
+          "median": 14356.296252,
+          "p50": 14356.296252,
+          "p95": 14402.626736400001,
+          "stdev": 72.80133265532879,
+          "min": 14304.817936,
+          "max": 14407.774568,
+          "iqr": 51.47831600000063,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "prefill_tps_runtime": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "iqr": null,
+          "p95_exploratory": true
+        },
+        "decode_tps_client": {
+          "n": 2,
+          "mean": 2.1748038013780837,
+          "median": 2.1748038013780837,
+          "p50": 2.1748038013780837,
+          "p95": 2.1787855847676387,
+          "stdev": 0.006256768968823081,
+          "min": 2.170379597611911,
+          "max": 2.179228005144256,
+          "iqr": 0.004424203766172585,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "decode_tps_runtime": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "iqr": null,
+          "p95_exploratory": true
+        },
+        "e2e_latency_ms": {
+          "n": 2,
+          "mean": 28611.7174385,
+          "median": 28611.7174385,
+          "p50": 28611.7174385,
+          "p95": 28631.366557549998,
+          "stdev": 30.875611832435112,
+          "min": 28589.885084,
+          "max": 28633.549793,
+          "iqr": 21.832354499994835,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "load_time_ms": {
+          "n": 2,
+          "mean": 2196.074247,
+          "median": 2196.074247,
+          "p50": 2196.074247,
+          "p95": 2196.074247,
+          "stdev": 0.0,
+          "min": 2196.074247,
+          "max": 2196.074247,
+          "iqr": 0.0,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "process_rss_peak_bytes": {
+          "n": 2,
+          "mean": 4003371008.0,
+          "median": 4003371008.0,
+          "p50": 4003371008.0,
+          "p95": 4011549286.4,
+          "stdev": 12850924.700158818,
+          "min": 3994284032.0,
+          "max": 4012457984.0,
+          "iqr": 9086976.0,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "backend_memory_peak_bytes": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "iqr": null,
+          "p95_exploratory": true
+        }
+      },
+      "memory_label": "Process RSS on host RAM"
+    }
+  ],
+  "notes": [
+    "Warm-up records are excluded from summary statistics.",
+    "Missing metrics remain absent from summaries rather than being treated as zero.",
+    "p95 from ten or fewer runs is exploratory."
+  ]
+}

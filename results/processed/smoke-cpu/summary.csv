@@ -1,0 +1,2 @@
+experiment_id,backend,model_id,quant_bits,prompt_id,requested_input_tokens,successful_measured_runs,ttft_ms_median,decode_tps_client_median,e2e_latency_ms_median,backend_memory_peak_bytes_median
+smoke-cpu,cpu,Qwen/Qwen2.5-1.5B-Instruct,16,smoke-128,128,2,14356.296252,2.1748038013780837,28611.7174385,

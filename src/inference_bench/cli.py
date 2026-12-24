@@ -47,7 +47,9 @@ def _root() -> None:
 
 @app.command()
 def doctor(
-    backend: str | None = typer.Option(None, help="Optional backend to require: mlx, transformers, cpu, vllm"),
+    backend: str | None = typer.Option(
+        None, help="Optional backend to require: mlx, transformers, cpu, rocm, vllm"
+    ),
 ) -> None:
     """Inspect the host and installed runtimes."""
     snapshot = inspect_environment()

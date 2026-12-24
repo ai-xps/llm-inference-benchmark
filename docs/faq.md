@@ -26,7 +26,7 @@ vLLM is a serving system with batching and scheduling. Its throughput is not the
 
 ## What if no NVIDIA host is available?
 
-The CUDA backend is unit-tested with mocks. NVIDIA hardware validation stays pending. CPU fallback is labelled CPU.
+The CUDA backend is unit-tested with mocks. NVIDIA hardware validation stays blocked until a real NVIDIA run. CPU fallback is labelled CPU. Apple arm64 CPU mode is not an x86_64 baseline.
 
 ## What if an 8-bit or 4-bit model is unavailable?
 

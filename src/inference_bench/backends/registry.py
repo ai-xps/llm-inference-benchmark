@@ -7,7 +7,7 @@ from inference_bench.errors import BackendUnavailableError, ConfigError
 
 
 def list_backends() -> list[str]:
-    return ["mlx", "transformers", "cpu", "vllm"]
+    return ["mlx", "transformers", "cpu", "rocm", "vllm"]
 
 
 def create_backend(name: str) -> Backend:
@@ -23,6 +23,10 @@ def create_backend(name: str) -> Backend:
         from inference_bench.backends.cpu_backend import CpuBackend
 
         return CpuBackend()
+    if name == "rocm":
+        from inference_bench.backends.rocm_backend import RocmBackend
+
+        return RocmBackend()
     if name == "vllm":
         from inference_bench.backends.vllm_backend import VllmBackend
 

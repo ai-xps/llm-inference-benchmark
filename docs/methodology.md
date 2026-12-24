@@ -26,7 +26,8 @@ The chat template is applied before token counting. Qwen3 thinking is disabled w
 - Temperature 0
 - Concurrency 1
 - Two warm-ups
-- Ten measured runs for core experiments
+- Ten measured runs for the published Apple core experiments
+- At least 30 measured runs for the frozen completion protocol
 - Two measured runs for the smoke check
 - Up to 128 new tokens
 - Tokenisation happens before the request clock starts
@@ -41,10 +42,14 @@ Warm-ups are persisted and excluded from summary statistics.
 | A Quantisation | `benchmarks/quantisation.yaml` | 8B BF16 / 8-bit / 4-bit | Compare local MLX quantisation at 2048 tokens |
 | B Context length | `benchmarks/context_length.yaml` | 8B 4-bit | Compare 128 / 2048 / 8192 requested tokens |
 | C Scaling | `benchmarks/model_scaling.yaml` | 8B and 14B 4-bit | Optional, after A and B succeed |
+| CUDA smoke | `configs/cuda-quick.yaml` | 1.5B HF BF16 | NVIDIA handoff smoke; not run on this Mac |
+| CUDA A | `benchmarks/cuda_quantisation.yaml` | 8B BF16 / bitsandbytes 8-bit / NF4 | 30 measured runs on a real NVIDIA host |
+| CUDA B | `benchmarks/cuda_context_length.yaml` | 8B bitsandbytes NF4 | 128 / 2048 / 8192 on a real NVIDIA host |
+| x86_64 CPU smoke | `configs/cpu-quick.yaml` | 1.5B HF BF16 | x86_64 only; refused on arm64 |
 
 ## Comparison rules
 
-A comparison is direct only when revision, tokenizer, prompt hash, generation settings, output target, workload and metric definition match. Cross-runtime 4-bit results are indicative. Memory charts stay split by platform.
+A comparison is same-backend direct only when host, backend, revision, tokenizer, prompt hash, generation settings, output target, workload and metric definition match. Unquantised BF16 across runtimes is a controlled cross-runtime comparison. Cross-runtime 4-bit results are indicative because MLX affine and bitsandbytes NF4/FP4 are different implementations. Memory charts stay split by platform.
 
 ## Statistics
 

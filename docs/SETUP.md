@@ -16,7 +16,15 @@ CPU Transformers, if that extra is needed:
 uv sync --extra dev --extra cpu
 ```
 
-CUDA extras exist for a verified NVIDIA host. This publishing Mac does not install or claim that path.
+CUDA extras exist for a verified NVIDIA host. This publishing Mac does not install that path locally. Colab T4 smoke evidence is recorded in [BLOCKERS.md](BLOCKERS.md) and [RESULTS.md](RESULTS.md).
+
+x86_64 CPU smoke:
+
+```bash
+bash scripts/run_cpu_x86.sh
+```
+
+That script exits 2 on arm64.
 
 ## Inspect the host
 

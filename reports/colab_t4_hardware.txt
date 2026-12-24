@@ -1,0 +1,27 @@
+Colab T4 hardware probe, 23 December 2026.
+
+Runtime: Connected to T4 (Python 3)
+nvidia-smi:
+Wed Dec 23 15:42:44 2026
+NVIDIA-SMI 580.82.07
+Driver Version: 580.82.07
+CUDA Version: 13.0
+GPU 0: Tesla T4
+Memory: 0MiB / 15360MiB
+
+arch x86_64
+cuda_available True
+device Tesla T4
+capability (7, 5)
+torch 2.14.1+cu130
+
+Later doctor snapshot from the project venv:
+python 3.12.16
+cpu_model Intel(R) Xeon(R) CPU @ 2.00GHz
+cpu_count 2
+cuda.device_name Tesla T4
+cuda.vram_total_bytes 15637086208
+cuda.driver 580.82.07
+cuda.cuda_runtime 13.0
+cuda.torch_version 2.14.0+cu130
+hip_version null

@@ -27,3 +27,6 @@ def test_runner_persists_warmup_and_failures(tmp_path: Path) -> None:
     assert failed["failures"] == 3
     assert all(row["success"] is False for row in failed_rows)
     assert all(row["ttft_ms"] is None for row in failed_rows)
+    assert rows[0]["config_sha256"]
+    assert rows[0]["prompt_token_ids_sha256"]
+    assert rows[0]["decode_event_kind"] == "token"

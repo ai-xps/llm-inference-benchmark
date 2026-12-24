@@ -1,0 +1,16 @@
+Qwen3-8B BF16 load probe on Colab Tesla T4, 23 December 2026.
+
+Config: configs/cuda-8b-bf16-probe.yaml
+Model: Qwen/Qwen3-8B revision b968826d9c46dd6066d109eabc6255188de91218
+quant_method: none
+compute_dtype: bfloat16
+
+Command exit: 1
+JSONL: none. The runner loads the model before the first request record is written, so this load failure did not produce a JSONL row. The processed config snapshot and environment snapshot were written:
+- results/processed/smoke-cuda-8b-bf16/20261223T155910Z_419275d77b74_config.json
+- results/environment/20261223T155908Z_a7b64a057f67.json
+
+Observed error:
+CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 77.81 MiB is free. Including non-PyTorch memory, this process has 14.48 GiB memory in use. Of the allocated memory 14.37 GiB is allocated by PyTorch, and 19.44 MiB is reserved by PyTorch but unallocated.
+
+This is a preserved failure, not a successful BF16 8B CUDA result.

@@ -28,6 +28,7 @@ class FakeBackend:
         self.tokens = tokens
         self.loaded = False
         self.tokenizer = WhitespaceTokenizer()
+        self.reset_count = 0
 
     def capabilities(self) -> BackendCapabilities:
         return BackendCapabilities(
@@ -50,8 +51,14 @@ class FakeBackend:
     def count_tokens(self, text: str) -> int:
         return max(len(text.split()), 1)
 
+    def encode_token_ids(self, text: str) -> list[int]:
+        return self.tokenizer.encode(text)
+
     def count_output_tokens(self, text: str) -> int:
         return self.count_tokens(text)
+
+    def reset_measurement_stats(self) -> None:
+        self.reset_count += 1
 
     def generate_stream(
         self,
@@ -60,7 +67,9 @@ class FakeBackend:
         max_tokens: int,
         temperature: float,
         seed: int,
+        timeout_s: float | None = None,
     ) -> Iterator[StreamEvent]:
+        del timeout_s
         if self.fail:
             raise RuntimeError("simulated backend failure")
         count = min(self.tokens, max_tokens)
@@ -68,6 +77,7 @@ class FakeBackend:
             yield StreamEvent(
                 text=f"tok{index} ",
                 token_id=index + 1,
+                event_kind="token",
                 is_final=False,
                 runtime_prompt_tokens=len(prompt.split()),
                 runtime_prompt_tps=100.0,

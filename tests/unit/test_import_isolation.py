@@ -14,4 +14,4 @@ def test_package_import_does_not_require_accelerator_packages() -> None:
 
 
 def test_registry_lists_backends_without_importing_runtimes() -> None:
-    assert list_backends() == ["mlx", "transformers", "cpu", "vllm"]
+    assert list_backends() == ["mlx", "transformers", "cpu", "rocm", "vllm"]

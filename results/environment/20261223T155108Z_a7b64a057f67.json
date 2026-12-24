@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-12-23T15:51:07.999853+00:00",
+  "host_id": "a7b64a057f67c6710fcff34913efecebb25905cf706b688bbdeba392f27dfce0",
+  "os_name": "Linux",
+  "os_version": "6.6.159+",
+  "arch": "x86_64",
+  "python_version": "3.12.16",
+  "python_executable": "python",
+  "cpu_count": 2,
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "chip": null,
+  "git": {
+    "git_commit": null,
+    "git_dirty": null
+  },
+  "memory_total_bytes": 13605818368,
+  "memory_available_bytes": 11608358912,
+  "disk_total_bytes": 120942624768,
+  "disk_free_bytes": 111550099456,
+  "mlx": {
+    "mlx_importable": false,
+    "mlx_lm_importable": false,
+    "metal_available": null,
+    "mlx_version": null,
+    "mlx_lm_version": null
+  },
+  "cuda": {
+    "torch_importable": true,
+    "cuda_available": true,
+    "device_count": 1,
+    "device_name": "Tesla T4",
+    "vram_total_bytes": 15637086208,
+    "driver": "580.82.07",
+    "cuda_runtime": "13.0",
+    "torch_version": "2.14.0+cu130",
+    "hip_version": null
+  },
+  "rocm": {
+    "available": false,
+    "device_name": null
+  },
+  "packages": {
+    "torch": "2.14.0",
+    "transformers": "5.25.1",
+    "numpy": "2.3.5",
+    "psutil": "7.2.2",
+    "bitsandbytes": "0.51.0",
+    "vllm": null
+  },
+  "neural_accelerator": {
+    "macos_26_2_or_later": false,
+    "mlx_importable": false,
+    "activation_verified": false,
+    "note": "macOS version and MLX import are recorded. Neural Accelerator use is not claimed unless a later runtime probe verifies it."
+  }
+}

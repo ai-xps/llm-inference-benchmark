@@ -1,0 +1,130 @@
+{
+  "record_count": 4,
+  "warmup_records": 2,
+  "failed_measured_runs": [],
+  "groups": [
+    {
+      "experiment_id": "smoke-cuda",
+      "backend": "transformers",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "quant_bits": 16,
+      "prompt_id": "smoke-128",
+      "requested_input_tokens": 128,
+      "successful_measured_runs": 2,
+      "run_ids": [
+        "16b053b5d51d4f399010074317f36360",
+        "81fa7bdbfbb74336b110119bb283e907"
+      ],
+      "metrics": {
+        "ttft_ms": {
+          "n": 2,
+          "mean": 135.1194875,
+          "median": 135.1194875,
+          "p50": 135.1194875,
+          "p95": 135.27116945,
+          "stdev": 0.23834518984133696,
+          "min": 134.950952,
+          "max": 135.288023,
+          "iqr": 0.16853549999999018,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "prefill_tps_runtime": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "iqr": null,
+          "p95_exploratory": true
+        },
+        "decode_tps_client": {
+          "n": 2,
+          "mean": 18.114329869474737,
+          "median": 18.114329869474737,
+          "p50": 18.114329869474737,
+          "p95": 19.77536212420739,
+          "stdev": 2.610060380202314,
+          "min": 16.268738475327343,
+          "max": 19.95992126362213,
+          "iqr": 1.845591394147391,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "decode_tps_runtime": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "iqr": null,
+          "p95_exploratory": true
+        },
+        "e2e_latency_ms": {
+          "n": 2,
+          "mean": 1865.07676,
+          "median": 1865.07676,
+          "p50": 1865.07676,
+          "p95": 2023.4968156,
+          "stdev": 248.93310131268868,
+          "min": 1689.054476,
+          "max": 2041.099044,
+          "iqr": 176.0222839999999,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "load_time_ms": {
+          "n": 2,
+          "mean": 18715.031634,
+          "median": 18715.031634,
+          "p50": 18715.031634,
+          "p95": 18715.031634,
+          "stdev": 0.0,
+          "min": 18715.031634,
+          "max": 18715.031634,
+          "iqr": 0.0,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "process_rss_peak_bytes": {
+          "n": 2,
+          "mean": 1508405248.0,
+          "median": 1508405248.0,
+          "p50": 1508405248.0,
+          "p95": 1508405248.0,
+          "stdev": 0.0,
+          "min": 1508405248.0,
+          "max": 1508405248.0,
+          "iqr": 0.0,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        },
+        "backend_memory_peak_bytes": {
+          "n": 2,
+          "mean": 3108050432.0,
+          "median": 3108050432.0,
+          "p50": 3108050432.0,
+          "p95": 3108050432.0,
+          "stdev": 0.0,
+          "min": 3108050432.0,
+          "max": 3108050432.0,
+          "iqr": 0.0,
+          "p95_exploratory": true,
+          "p95_note": "Ten or fewer measured runs do not support production tail-latency claims."
+        }
+      },
+      "memory_label": "CUDA allocated/reserved memory (device VRAM)"
+    }
+  ],
+  "notes": [
+    "Warm-up records are excluded from summary statistics.",
+    "Missing metrics remain absent from summaries rather than being treated as zero.",
+    "p95 from ten or fewer runs is exploratory."
+  ]
+}

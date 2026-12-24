@@ -92,7 +92,8 @@ def render_markdown(
             "- MLX 4-bit and bitsandbytes 4-bit are implementation-specific and only indicatively comparable.",
             "- Ten measured runs do not support production tail-latency claims.",
             "- Prefill throughput is reported only when the runtime exposes a defensible prompt interval.",
-            "- NVIDIA, ROCm and vLLM hardware validation remain pending unless this report contains those backends.",
+            "- A backend is hardware-validated only when this report contains successful measured records from it.",
+            "- ROCm and vLLM remain pending unless those backends appear in the raw records.",
             "",
         ]
     )

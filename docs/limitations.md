@@ -4,9 +4,11 @@ This benchmark measures local inference systems. The published numbers support o
 
 ## Platform limits
 
-- The publishing host has no CUDA, ROCm, or vLLM runtime. Those backends are implemented and tested with skips or mocks. They are not hardware-validated here.
+- The publishing Mac has no CUDA, ROCm, or vLLM runtime. CUDA and x86_64 CPU smoke evidence was collected later on a Colab Tesla T4 VM and copied back here.
+- That Colab host is a shared 2-vCPU VM with a 15 GB T4. It is genuine NVIDIA and genuine x86_64 hardware, and it is not a dedicated workstation.
+- Qwen3-8B BF16 did not fit on the T4. Low-bit 8B smokes did run. The 30-run core matrix remains unexecuted.
 - Apple Silicon uses unified memory. MLX allocator counters and process RSS are not dedicated VRAM.
-- A CPU Transformers path exists and is labelled CPU. It was not used as a substitute GPU result.
+- Cross-platform completion remains incomplete until a host can run the frozen 30-run CUDA core matrix, including 8B BF16.
 
 ## Measurement limits
 
@@ -18,7 +20,8 @@ This benchmark measures local inference systems. The published numbers support o
 
 ## Experimental limits
 
-- Core experiments use two warm-ups and ten measured runs. That sample is exploratory.
+- Published Apple core experiments use two warm-ups and ten measured runs. That sample is exploratory.
+- The frozen completion protocol uses at least 30 measured runs per core cell. Those completion configs were not executed. The Colab CUDA and CPU runs are smokes.
 - Temperature 0 does not freeze scheduling, caches, thermals, or background load.
 - Smoke uses a smaller model, a shorter output cap, and two measured runs. It is a pipeline check.
 - Experiment C, 14B scaling, was optional and was not run for this publication.

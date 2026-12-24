@@ -6,7 +6,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-BackendName = Literal["mlx", "transformers", "cpu", "vllm"]
+BackendName = Literal["mlx", "transformers", "cpu", "vllm", "rocm"]
 
 
 class ModelSpec(BaseModel):
@@ -19,6 +19,9 @@ class ModelSpec(BaseModel):
     quant_method: str | None = None
     quant_bits: int | None = None
     quant_group_size: int | None = None
+    quant_type: str | None = None
+    double_quant: bool | None = None
+    llm_int8_threshold: float | None = None
     compute_dtype: str = "bfloat16"
 
     @field_validator("revision")
@@ -52,6 +55,7 @@ class ExperimentConfig(BaseModel):
     max_tokens: int = Field(default=128, ge=1)
     enable_thinking: bool = False
     output_dir: str = "results"
+    request_timeout_s: float = Field(default=300.0, gt=0)
 
     @model_validator(mode="after")
     def require_models_and_prompts(self) -> ExperimentConfig:
@@ -84,6 +88,7 @@ class StreamEvent(BaseModel):
 
     text: str = ""
     token_id: int | None = None
+    event_kind: str = "token"
     is_final: bool = False
     finish_reason: str | None = None
     runtime_prompt_tokens: int | None = None
@@ -159,3 +164,13 @@ class RunRecord(BaseModel):
     config_snapshot_path: str | None
     cpu_percent: float | None = None
     memory_pressure: str | None = None
+    git_commit: str | None = None
+    git_dirty: bool | None = None
+    config_sha256: str | None = None
+    prompt_token_ids_sha256: str | None = None
+    quant_type: str | None = None
+    double_quant: bool | None = None
+    llm_int8_threshold: float | None = None
+    quant_config: dict[str, Any] | None = None
+    decode_event_kind: str | None = None
+    request_timeout_s: float | None = None
