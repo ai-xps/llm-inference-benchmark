@@ -106,6 +106,18 @@ uv run inference-bench run --config benchmarks/context_length.yaml
 uv run inference-bench report
 ```
 
+## Optional long-horizon Apple Silicon soak
+
+After preparing all model artefacts, run a bounded soak on AC power:
+
+```bash
+bash scripts/run_apple_soak.sh --hours 6
+# After preparing and reviewing Qwen3-32B artefacts:
+bash scripts/run_apple_soak.sh --hours 6 benchmarks/apple-capacity-qwen3-32b.yaml
+```
+
+The runner never downloads weights, stops if AC power is lost or free disk falls below its threshold, writes timestamped logs under `logs/apple-soak/`, and can be stopped with Ctrl-C or `touch .stop-apple-soak`.
+
 ## Hardware status
 
 Read [reports/verification_report.md](reports/verification_report.md) for the commands that were actually executed on the publishing host.
