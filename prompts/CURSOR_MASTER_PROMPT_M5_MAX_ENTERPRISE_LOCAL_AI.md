@@ -344,3 +344,9 @@ Update GitHub and Notion after Day 1, Day 2, Day 3 and Day 4, not only at the en
 - affected AI-XPS project pages and the AI Engineering Bridge capability map.
 
 Use focused commits/PR updates on the existing work branch. Verify CI. Never push to main, merge, expose the server or provision paid cloud resources without explicit approval. The final Notion update must distinguish public-catalogue findings, local inventory, installed/loaded state, tested model capability, approved profile and blocked work.
+
+
+## 20. Candidate role registry
+
+Use [research/model_constellation_registry.yaml](../research/model_constellation_registry.yaml) as the initial machine-readable 24-role registry. It is design-only: exact artefact IDs, source/conversion revisions, licences, quantisation and model digests must be resolved from the live local inventory and model cards before approval. Do not treat candidate strings or heuristic role classification as proof of support.
+
