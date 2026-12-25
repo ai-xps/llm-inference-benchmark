@@ -43,6 +43,8 @@ Warm-ups are persisted and excluded from summary statistics.
 | B Context length | `benchmarks/context_length.yaml` | 8B 4-bit | Compare 128 / 2048 / 8192 requested tokens |
 | C Scaling | `benchmarks/model_scaling.yaml` | 8B and 14B 4-bit | Optional, after A and B succeed |
 | CUDA smoke | `configs/cuda-quick.yaml` | 1.5B HF BF16 | NVIDIA handoff smoke; not run on this Mac |
+| A completion | `benchmarks/quantisation-apple-completion.yaml` | 8B BF16 / 8-bit / 4-bit | 30 measured Apple runs; historical 10-run JSONL stays separate |
+| B completion | `benchmarks/context-length-apple-completion.yaml` | 8B 4-bit | 30 measured Apple runs at 128 / 2048 / 8192 |
 | CUDA A | `benchmarks/cuda_quantisation.yaml` | 8B BF16 / bitsandbytes 8-bit / NF4 | 30 measured runs on a real NVIDIA host |
 | CUDA B | `benchmarks/cuda_context_length.yaml` | 8B bitsandbytes NF4 | 128 / 2048 / 8192 on a real NVIDIA host |
 | x86_64 CPU smoke | `configs/cpu-quick.yaml` | 1.5B HF BF16 | x86_64 only; refused on arm64 |

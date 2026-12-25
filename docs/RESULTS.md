@@ -1,6 +1,6 @@
 # Recorded results
 
-These numbers come from append-only JSONL written on 22–23 December 2026. Warm-up records are stored and excluded from the medians below. Full generated output: [../reports/benchmark_report.md](../reports/benchmark_report.md).
+These numbers come from append-only JSONL. Historical Apple 10-run files from 22–23 December 2026 stay unchanged. The 25 December 2026 Apple completion runs use new experiment IDs and 30 measured repetitions. Warm-up records are stored and excluded from the medians below. Full generated output: [../reports/benchmark_report.md](../reports/benchmark_report.md).
 
 Host: Apple M5 Max, 128 GB unified memory, macOS 27.3, arm64, MLX 0.33.0, MLX-LM 0.32.2. CUDA was unavailable. Neural Accelerator activation was not verified.
 
@@ -46,6 +46,40 @@ Longer prompts increased TTFT sharply on this host. Decode throughput declined a
 
 Raw file: `results/raw/context-length-apple/20261223T002338Z_020f8260f481.jsonl`
 
+## Apple completion — 30 measured runs
+
+Recorded 25 December 2026 on the same Apple M5 Max, MLX 0.33.0, MLX-LM 0.32.2. Two warm-ups and 30 measured runs per cell. Historical 10-run JSONL was not rewritten. A 30-run p95 remains exploratory; the protocol asks for at least 100 observations before treating p95 as a tail-latency estimate.
+
+Quantisation completion used commit `afdf695` with a clean tree. Context-length completion used the same commit with a dirty tree because the unpublished quantisation-completion artefacts were already present.
+
+### Experiment A completion — quantisation
+
+Config: `benchmarks/quantisation-apple-completion.yaml`. Prompt `ctx-2048`, actual input 2047 tokens. 96/96 records succeeded.
+
+| Quantisation | n | Median TTFT (ms) | Median client decode (tok/s) | Median runtime decode (tok/s) | Median end-to-end (ms) | Median MLX peak memory |
+| --- | --- | --- | --- | --- | --- | --- |
+| BF16 | 30 | 562.48 | 32.61 | 33.09 | 2657.58 | 17.57 GB |
+| 8-bit affine | 30 | 590.64 | 60.02 | 60.90 | 1727.63 | 9.70 GB |
+| 4-bit affine | 30 | 556.91 | 102.34 | 103.76 | 1260.39 | 5.61 GB |
+
+On this host and workload, 4-bit again gave the highest decode throughput and the lowest MLX peak memory. Unlike the historical 10-run matrix, 8-bit did not have the lowest median TTFT in this 30-run matrix. TTFT is not a pure prefill timer.
+
+Raw file: `results/raw/quantisation-apple-completion/20261225T201419Z_4667066c8c86.jsonl`
+
+### Experiment B completion — context length
+
+Config: `benchmarks/context-length-apple-completion.yaml`. Qwen3-8B MLX 4-bit. 96/96 records succeeded.
+
+| Requested input tokens | Actual input tokens | n | Median TTFT (ms) | Median client decode (tok/s) | Median end-to-end (ms) | Median MLX peak memory |
+| --- | --- | --- | --- | --- | --- | --- |
+| 128 | 127 | 30 | 55.20 | 109.50 | 650.35 | 5.10 GB |
+| 2048 | 2047 | 30 | 550.37 | 101.57 | 1259.59 | 5.61 GB |
+| 8192 | 8191 | 30 | 2751.38 | 85.76 | 3580.27 | 6.47 GB |
+
+Longer prompts still increased TTFT sharply on this host. Decode throughput still declined as context grew. The 4-bit 2048-token cells in the two completion experiments are close and remain separate experiments.
+
+Raw file: `results/raw/context-length-apple-completion/20261225T201744Z_49321758ac83.jsonl`
+
 ## Colab Tesla T4 and x86_64 CPU smokes
 
 These runs were executed on 23 December 2026 on a Colab VM: Tesla T4, driver 580.82.07, CUDA 13.0, 15,636,086,208 bytes VRAM, Linux x86_64, Intel Xeon CPU @ 2.00GHz, 2 vCPUs. They are smoke checks, not the 30-run core protocol. Apple MLX numbers above are not a direct comparison.
@@ -84,7 +118,7 @@ On this T4 smoke, NF4 decode was faster than INT8. bitsandbytes warned that INT8
 
 - Experiment C, Qwen3-14B scaling, was optional and was not executed
 - Qwen3-8B BF16 CUDA generation, because the T4 OOMed during load
-- The frozen 30-run CUDA and Apple completion configs
+- The frozen 30-run CUDA configs
 - No ROCm generation run
 - No vLLM serving run
 - No Apple CPU run labelled as x86_64

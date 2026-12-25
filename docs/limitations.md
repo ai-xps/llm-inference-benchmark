@@ -20,8 +20,8 @@ This benchmark measures local inference systems. The published numbers support o
 
 ## Experimental limits
 
-- Published Apple core experiments use two warm-ups and ten measured runs. That sample is exploratory.
-- The frozen completion protocol uses at least 30 measured runs per core cell. Those completion configs were not executed. The Colab CUDA and CPU runs are smokes.
+- Historical Apple core experiments use two warm-ups and ten measured runs. That sample is exploratory.
+- The 25 December 2026 Apple completion runs use 30 measured repetitions. A 30-run p95 remains exploratory. The Colab CUDA and CPU runs are still smokes.
 - Temperature 0 does not freeze scheduling, caches, thermals, or background load.
 - Smoke uses a smaller model, a shorter output cap, and two measured runs. It is a pipeline check.
 - Experiment C, 14B scaling, was optional and was not run for this publication.

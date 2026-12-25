@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-12-25T20:17:44.550668+00:00",
+  "host_id": "90493b64acceff134a7376324be9355fe06b11368d8efbb996cf7bca5981b6d2",
+  "os_name": "Darwin",
+  "os_version": "27.3",
+  "arch": "arm64",
+  "python_version": "3.12.13",
+  "python_executable": "python3",
+  "cpu_count": 18,
+  "cpu_model": "Apple M5 Max",
+  "chip": "Apple M5 Max",
+  "git": {
+    "git_commit": "afdf6954f8a254ed779f01c8490ed1deffb3deb2",
+    "git_dirty": true
+  },
+  "memory_total_bytes": 137438953472,
+  "memory_available_bytes": 86250881024,
+  "disk_total_bytes": 1995165736960,
+  "disk_free_bytes": 914363535360,
+  "mlx": {
+    "mlx_importable": true,
+    "mlx_lm_importable": true,
+    "metal_available": true,
+    "mlx_version": "0.33.0",
+    "mlx_lm_version": "0.32.2"
+  },
+  "cuda": {
+    "torch_importable": true,
+    "cuda_available": false,
+    "device_count": 0,
+    "device_name": null,
+    "vram_total_bytes": null,
+    "driver": null,
+    "cuda_runtime": null,
+    "torch_version": "2.14.0",
+    "hip_version": null
+  },
+  "rocm": {
+    "available": false,
+    "device_name": null
+  },
+  "packages": {
+    "torch": "2.14.0",
+    "transformers": "5.25.1",
+    "numpy": "2.3.5",
+    "psutil": "7.2.2",
+    "bitsandbytes": null,
+    "vllm": null
+  },
+  "neural_accelerator": {
+    "macos_26_2_or_later": true,
+    "mlx_importable": true,
+    "activation_verified": false,
+    "note": "macOS version and MLX import are recorded. Neural Accelerator use is not claimed unless a later runtime probe verifies it."
+  }
+}

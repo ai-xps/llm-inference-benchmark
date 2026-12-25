@@ -1,10 +1,10 @@
 # Implementation status
 
-Updated 23 December 2026 after Colab T4 and x86_64 CPU execution. The publishing host is still the Apple M5 Max. NVIDIA and x86_64 evidence was collected on a Colab VM and copied back here.
+Updated 25 December 2026 after the frozen Apple 30-run completion configs executed on the M5 Max. NVIDIA and x86_64 evidence remains the 23 December Colab VM copy.
 
 | Track | Code | Hardware evidence | Status |
 | --- | --- | --- | --- |
-| Apple MLX | implemented | M5 Max smoke, quantisation, and context JSONL preserved | measured historical baseline |
+| Apple MLX | implemented | M5 Max smoke, historical 10-run JSONL, and 25 December 30-run completion JSONL | measured; historical 10-run files preserved |
 | NVIDIA CUDA | Transformers adapter hardened; CUDA configs and handoff scripts added | Colab Tesla T4 smoke for 1.5B BF16, 8B NF4, and 8B INT8; 8B BF16 OOM | smoke executed; 30-run core matrix pending |
 | x86_64 CPU | CPU adapter labelled; `scripts/run_cpu_x86.sh` refuses non-x86_64 hosts | Colab x86_64 Xeon CPU smoke, device `cpu` | smoke executed |
 | AMD ROCm | labelled `rocm` backend; HIP is not reported as NVIDIA CUDA | no AMD device, HIP missing | blocked, optional |
@@ -36,11 +36,14 @@ Executed on the Colab T4 / x86_64 VM:
 - `configs/cuda-8b-nf4-probe.yaml`
 - `configs/cuda-8b-int8-probe.yaml`
 
+Executed on 25 December 2026 on the Apple M5 Max:
+
+- `benchmarks/quantisation-apple-completion.yaml` — 96/96 records, 30 measured runs per cell
+- `benchmarks/context-length-apple-completion.yaml` — 96/96 records, 30 measured runs per cell
+
 Still not executed:
 
 - `benchmarks/cuda_quantisation.yaml` — 30 measured runs; includes 8B BF16, which OOMs on this T4
 - `benchmarks/cuda_context_length.yaml` — 30 measured runs
-- `benchmarks/quantisation-apple-completion.yaml` — 30 measured runs, new experiment id
-- `benchmarks/context-length-apple-completion.yaml` — 30 measured runs, new experiment id
 
-The Apple completion configs were frozen and not rerun. The existing ten-run Apple JSONL remains the published Apple baseline.
+The existing ten-run Apple JSONL remains historical. Cross-platform completion is still unclaimed.

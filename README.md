@@ -27,18 +27,20 @@ Full objectives, non-goals, and acceptance criteria: [docs/PROJECT.md](docs/PROJ
 
 ## Current evidence
 
-Recorded 22–23 December 2026 from real local MLX runs on an Apple M5 Max. Details: [docs/RESULTS.md](docs/RESULTS.md) and [reports/verification_report.md](reports/verification_report.md).
+Recorded 22–25 December 2026 from real local MLX runs on an Apple M5 Max. Historical 10-run Apple JSONL is preserved. Details: [docs/RESULTS.md](docs/RESULTS.md) and [reports/verification_report.md](reports/verification_report.md).
 
 | Track | Result | What it does not mean |
 | --- | --- | --- |
 | Unit tests and Ruff after P2 hardening | 56 passed, 4 skipped with reasons; Ruff clean | Not a hardware ranking |
 | MLX smoke, Qwen2.5-1.5B-Instruct 4-bit | 4/4 records succeeded | Not a core 8B result |
-| Experiment A, Qwen3-8B BF16 / 8-bit / 4-bit, 2048-token prompt | 36/36 records succeeded | Not a quality evaluation |
-| Experiment B, Qwen3-8B 4-bit, 128 / 2048 / 8192 tokens | 36/36 records succeeded | Not a production latency SLO |
+| Historical Experiment A, Qwen3-8B BF16 / 8-bit / 4-bit, 2048-token prompt, 10 measured runs | 36/36 records succeeded | Not a quality evaluation |
+| Historical Experiment B, Qwen3-8B 4-bit, 128 / 2048 / 8192 tokens, 10 measured runs | 36/36 records succeeded | Not a production latency SLO |
+| Apple quantisation completion, 30 measured runs | 96/96 records succeeded on 25 December 2026 | Not a CUDA result |
+| Apple context-length completion, 30 measured runs | 96/96 records succeeded on 25 December 2026 | Not a production latency SLO |
 | NVIDIA CUDA and x86_64 CPU | Colab Tesla T4 smoke and x86_64 CPU smoke JSONL | Smoke evidence only; 8B BF16 OOM on this T4; see [docs/BLOCKERS.md](docs/BLOCKERS.md) |
 | AMD ROCm and vLLM | Code, handoff scripts, and skip-not-pass tests ship | Still blocked; no AMD or vLLM host |
 
-Ten measured repetitions are exploratory. Apple unified memory is not NVIDIA VRAM. MLX 4-bit is not bitsandbytes 4-bit.
+Ten measured repetitions are exploratory. Thirty measured repetitions still do not make p95 a production tail-latency claim. Apple unified memory is not NVIDIA VRAM. MLX 4-bit is not bitsandbytes 4-bit.
 
 ## What it measures
 

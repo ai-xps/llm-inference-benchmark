@@ -44,7 +44,7 @@ This is a genuine x86_64 CPU generation smoke on a 2-vCPU Colab host. It is not 
 | --- | --- |
 | Qwen3-8B BF16 on this T4 | failed during load with CUDA OOM; 14.56 GiB device |
 | Frozen 30-run CUDA core matrix | not executed; BF16 8B cannot load on this T4 |
-| Frozen 30-run Apple completion configs | not rerun; historical Apple JSONL remains unchanged |
+| Frozen 30-run Apple completion configs | executed 25 December 2026; historical 10-run JSONL remains unchanged |
 | AMD ROCm | still blocked; no AMD host |
 | vLLM | still blocked; not installed on the measured hosts |
 | llama.cpp | still blocked; no same-GGUF Metal and CUDA pair |
