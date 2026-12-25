@@ -117,7 +117,14 @@ check_stop_conditions() {
   fi
 
   if command -v memory_pressure >/dev/null 2>&1; then
-    memory_pressure -Q 2>&1 | tee -a "$log_file" || true
+    local pressure_report free_pct
+    pressure_report="$(memory_pressure -Q 2>&1 || true)"
+    printf '%s\n' "$pressure_report" | tee -a "$log_file"
+    free_pct="$(awk -F': ' '/System-wide memory free percentage:/ {gsub(/%/, "", $2); print $2; exit}' <<<"$pressure_report")"
+    if [[ "$free_pct" =~ ^[0-9]+$ ]] && ((free_pct < 12)); then
+      log "System-wide free-memory indicator is ${free_pct}%; below the 12% safety threshold. Stopping."
+      return 1
+    fi
   fi
   if command -v pmset >/dev/null 2>&1; then
     pmset -g therm 2>&1 | tee -a "$log_file" || true
