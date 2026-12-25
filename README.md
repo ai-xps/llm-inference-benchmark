@@ -25,7 +25,7 @@ Measure practical inference behaviour — time to first token, decode throughput
 
 Full objectives, non-goals, and acceptance criteria: [docs/PROJECT.md](docs/PROJECT.md).
 
-The time-bounded [M5 Max High-Memory Research Programme](docs/M5_MAX_RESEARCH_PROGRAMME.md) extends the Apple Silicon track with a 32B capacity ladder, long-horizon stability protocol, domain-diverse workload catalogue and a future agent-shaped inference capacity work package. It preserves the current single-request runner boundary. See [DOMAIN_WORKLOAD_CATALOGUE.md](docs/DOMAIN_WORKLOAD_CATALOGUE.md), [the Qwen3-32B capacity config](benchmarks/apple-capacity-qwen3-32b.yaml), and [the bounded Apple soak runner](scripts/run_apple_soak.sh).
+The time-bounded [M5 Max High-Memory Research Programme](docs/M5_MAX_RESEARCH_PROGRAMME.md) extends the Apple Silicon track with a 32B capacity ladder, long-horizon stability protocol, domain-diverse workload catalogue and a future agent-shaped inference capacity work package. It preserves the current single-request runner boundary. See [DOMAIN_WORKLOAD_CATALOGUE.md](docs/DOMAIN_WORKLOAD_CATALOGUE.md), the [Qwen3-32B 4-bit config](benchmarks/apple-capacity-qwen3-32b.yaml), the [Qwen3-32B BF16 config](benchmarks/apple-capacity-qwen3-32b-bf16.yaml), the [explicit disk-guarded preparation helper](scripts/prepare_qwen3_32b_apple.py), and the [bounded Apple soak runner](scripts/run_apple_soak.sh).
 
 ## Current evidence
 
@@ -117,6 +117,16 @@ bash scripts/run_apple_soak.sh --hours 6 benchmarks/apple-capacity-qwen3-32b.yam
 ```
 
 The runner never downloads weights, stops if AC power is lost or free disk falls below its threshold, writes timestamped logs under `logs/apple-soak/`, and can be stopped with Ctrl-C or `touch .stop-apple-soak`.
+
+Prepare the Qwen3-32B artefacts separately and explicitly (the helper checks free disk and the downloaded licence):
+
+```bash
+uv run python scripts/prepare_qwen3_32b_apple.py --variant 4bit --confirm-download
+uv run inference-bench run --config benchmarks/apple-capacity-qwen3-32b.yaml
+# Only after reviewing the 4-bit run and confirming disk/memory headroom:
+uv run python scripts/prepare_qwen3_32b_apple.py --variant bf16
+uv run inference-bench run --config benchmarks/apple-capacity-qwen3-32b-bf16.yaml
+```
 
 ## Hardware status
 
