@@ -123,11 +123,12 @@ The CV claim should be about designing and executing a reproducible, hardware-aw
 Before running it:
 1. Confirm adequate disk space (allow for the source checkpoint plus converted variants and temporary files; 150 GB free is a prudent initial floor, more if retaining multiple variants).
 2. Verify the exact model revision and licence.
-3. Prepare the source and MLX artifacts manually or through a separately reviewed preparation change.
-4. Run the 4-bit cells first; run BF16 only after checking the machine's memory headroom.
-5. Preserve OOM and failed runs; do not silently drop them.
+3. Prepare the source and MLX artifacts with the explicit, disk-guarded helper: `uv run python scripts/prepare_qwen3_32b_apple.py --variant 4bit --confirm-download`.
+4. Run the 4-bit config first: `uv run inference-bench run --config benchmarks/apple-capacity-qwen3-32b.yaml`.
+5. Only if the first run is stable and at least 150 GiB free disk was available for conversion, prepare BF16 with `uv run python scripts/prepare_qwen3_32b_apple.py --variant bf16` and run `uv run inference-bench run --config benchmarks/apple-capacity-qwen3-32b-bf16.yaml`.
+6. Preserve OOM and failed runs; do not silently drop them.
 
-The 32B config is intentionally not included in the default soak script until its artifacts have been prepared and its first run has been reviewed. Pass it explicitly to the soak script afterwards.
+The 32B config is intentionally not included in the default soak script until its artifacts have been prepared and its first run has been reviewed. Pass the appropriate 32B config explicitly to the soak script only after the first standalone run has been reviewed.
 
 ## 5. Acceptance criteria
 
