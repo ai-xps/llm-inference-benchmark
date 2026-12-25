@@ -18,10 +18,9 @@ MODEL_ID = "Qwen/Qwen3-32B"
 REVISION = "9216db5781bf21249d130ec9da846c4624c16137"
 SOURCE_DIR = Path("models/Qwen3-32B-source")
 OUTPUTS = {
-    "bf16": (Path("models/Qwen3-32B-mlx-bf16"), 150),
-    "4bit": (Path("models/Qwen3-32B-mlx-4bit"), 95),
+    "bf16": Path("models/Qwen3-32B-mlx-bf16"),
+    "4bit": Path("models/Qwen3-32B-mlx-4bit"),
 }
-BOTH_MIN_FREE_GIB = 180
 
 
 def sha256_file(path: Path) -> str:
@@ -54,7 +53,13 @@ def main() -> int:
     args = parser.parse_args()
 
     selected = ("4bit", "bf16") if args.variant == "both" else (args.variant,)
-    required_gib = BOTH_MIN_FREE_GIB if args.variant == "both" else OUTPUTS[args.variant][1]
+    source_present = SOURCE_DIR.is_dir()
+    if args.variant == "both":
+        required_gib = 105 if source_present else 180
+    elif source_present:
+        required_gib = {"4bit": 25, "bf16": 80}[args.variant]
+    else:
+        required_gib = {"4bit": 95, "bf16": 150}[args.variant]
     free_gib = shutil.disk_usage(Path.cwd()).free / (1024**3)
     if free_gib < required_gib:
         raise SystemExit(
@@ -98,7 +103,7 @@ def main() -> int:
     from mlx_lm import convert
 
     for variant in selected:
-        output_path, _ = OUTPUTS[variant]
+        output_path = OUTPUTS[variant]
         if output_path.exists():
             print(f"Skipping existing output without overwriting: {output_path}")
             continue
