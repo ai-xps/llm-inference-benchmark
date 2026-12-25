@@ -164,6 +164,7 @@ The five original anchor profiles now expand into a 24-role candidate constellat
 - [100 enterprise scenarios and evaluation contracts](docs/100_ENTERPRISE_SCENARIOS.md)
 - [96-hour test campaign](docs/96_HOUR_MODEL_CONSTELLATION_TEST_CAMPAIGN.md)
 - [Read-only local runtime inventory script](scripts/discover_local_model_runtimes.py)
+- [24-role candidate registry (design-only)](research/model_constellation_registry.yaml)
 - [Cursor master prompt — full expanded instructions](prompts/CURSOR_MASTER_PROMPT_M5_MAX_ENTERPRISE_LOCAL_AI.md)
 
 Inventory command: `python scripts/discover_local_model_runtimes.py --output-dir artifacts/local-model-inventory`
