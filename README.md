@@ -171,4 +171,6 @@ Inventory command: `python scripts/discover_local_model_runtimes.py --output-dir
 
 Day 1 local evidence: [docs/DAY1_LOCAL_INVENTORY_AND_SHORTLIST.md](docs/DAY1_LOCAL_INVENTORY_AND_SHORTLIST.md)
 
-The scenario fit scores are hypotheses, not results. The inventory utility does not download or load models. Day 1 later ran a separate small-model compatibility smoke of already installed artefacts.
+Day 2–4 local evidence: [docs/DAY2_DAY4_CONSTELLATION_EVIDENCE.md](docs/DAY2_DAY4_CONSTELLATION_EVIDENCE.md)
+
+The scenario fit scores are hypotheses, not results. The inventory utility does not download or load models. Day 1 later ran a separate small-model compatibility smoke of already installed artefacts. Days 2–4 downloaded six approved models and ran screening, contract smoke, bounded orchestration and an indicative runtime comparison. No role is approved.

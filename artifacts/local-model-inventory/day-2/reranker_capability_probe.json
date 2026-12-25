@@ -1,0 +1,26 @@
+{
+  "started_at_utc": "2026-12-25T21:47:01.995952+00:00",
+  "model": "qllama/bge-reranker-v2-m3:latest",
+  "role_approved": false,
+  "quality_claim": false,
+  "attempts": {
+    "embed": {
+      "ok": false,
+      "status": 501,
+      "detail": "{\"error\":\"This server does not support embeddings. Start it with `--embeddings`\"}"
+    },
+    "chat_relevant": {
+      "ok": false,
+      "status": 500,
+      "detail": "{\"error\":\"the current context does not support logits computation. skipping\"}"
+    },
+    "chat_other": {
+      "ok": false,
+      "status": 500,
+      "detail": "{\"error\":\"the current context does not support logits computation. skipping\"}"
+    }
+  },
+  "finished_at_utc": "2026-12-25T21:47:02.795106+00:00",
+  "usable_as_reranker": false,
+  "note": "R20 stays unapproved unless a dedicated rerank score is observed. A completion or embedding response is not treated as rerank evidence."
+}

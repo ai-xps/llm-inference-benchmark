@@ -1,0 +1,22 @@
+{
+  "started_at_utc": "2026-12-25T21:49:20.397956+00:00",
+  "quality_claim": false,
+  "image_sha256": "9f4b64cdba088523b5759f62776c71723edb96704c112c6ea16110685d0e20f3",
+  "image_note": "Synthetic colour card without rendered invoice text. Tests VLM request path, not OCR accuracy.",
+  "memory_available_bytes_before": 83057426432,
+  "max_tokens": 512,
+  "records": [
+    {
+      "runtime": "lm_studio",
+      "model": "google/gemma-4-e4b",
+      "load_return_code": 0,
+      "success": true,
+      "elapsed_ms": 5827.2,
+      "output_sha256": "119db7e81a6dd242c9b6a6b407e2f67f68378a5f1d10e553fbbb86e01fbe0d7b",
+      "output_char_count": 71,
+      "contains_unknown_or_json": true
+    }
+  ],
+  "finished_at_utc": "2026-12-25T21:49:32.429405+00:00",
+  "success_count": 1
+}

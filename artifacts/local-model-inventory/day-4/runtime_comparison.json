@@ -1,0 +1,181 @@
+{
+  "started_at_utc": "2026-12-25T21:47:21.564823+00:00",
+  "comparison_label": "indicative_not_identical_artefacts",
+  "soak_hours_claimed": 0,
+  "memory_available_bytes_before": 70484803584,
+  "ollama": [
+    {
+      "kind": "first",
+      "elapsed_ms": 278.1,
+      "dimensions": 768,
+      "load_duration_ns": 262380250,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 0,
+      "elapsed_ms": 6.1,
+      "dimensions": 768,
+      "load_duration_ns": 510875,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 1,
+      "elapsed_ms": 5.3,
+      "dimensions": 768,
+      "load_duration_ns": 427125,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 2,
+      "elapsed_ms": 4.9,
+      "dimensions": 768,
+      "load_duration_ns": 374000,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 3,
+      "elapsed_ms": 5.7,
+      "dimensions": 768,
+      "load_duration_ns": 349250,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 4,
+      "elapsed_ms": 4.3,
+      "dimensions": 768,
+      "load_duration_ns": 408334,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 5,
+      "elapsed_ms": 4.5,
+      "dimensions": 768,
+      "load_duration_ns": 316125,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 6,
+      "elapsed_ms": 6.0,
+      "dimensions": 768,
+      "load_duration_ns": 424208,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 7,
+      "elapsed_ms": 5.7,
+      "dimensions": 768,
+      "load_duration_ns": 413458,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 8,
+      "elapsed_ms": 6.1,
+      "dimensions": 768,
+      "load_duration_ns": 312958,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 9,
+      "elapsed_ms": 4.9,
+      "dimensions": 768,
+      "load_duration_ns": 372375,
+      "success": true
+    }
+  ],
+  "lm_studio": [
+    {
+      "kind": "first",
+      "elapsed_ms": 152.0,
+      "dimensions": 768,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 0,
+      "elapsed_ms": 10.0,
+      "dimensions": 768,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 1,
+      "elapsed_ms": 6.9,
+      "dimensions": 768,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 2,
+      "elapsed_ms": 6.0,
+      "dimensions": 768,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 3,
+      "elapsed_ms": 5.9,
+      "dimensions": 768,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 4,
+      "elapsed_ms": 4.7,
+      "dimensions": 768,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 5,
+      "elapsed_ms": 4.2,
+      "dimensions": 768,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 6,
+      "elapsed_ms": 4.3,
+      "dimensions": 768,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 7,
+      "elapsed_ms": 5.6,
+      "dimensions": 768,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 8,
+      "elapsed_ms": 6.5,
+      "dimensions": 768,
+      "success": true
+    },
+    {
+      "kind": "repeat",
+      "index": 9,
+      "elapsed_ms": 5.8,
+      "dimensions": 768,
+      "success": true
+    }
+  ],
+  "residency": {
+    "policy": "do_not_load_duplicate_nomic_or_gpt_oss_120b_in_both_runtimes",
+    "after_comparison_memory_available_bytes": 68380442624,
+    "six_hour_soak": "not_run",
+    "six_hour_soak_reason": "A supervised six-hour soak was not started in this session."
+  },
+  "lm_studio_load_return_code": 0,
+  "finished_at_utc": "2026-12-25T21:47:28.864033+00:00"
+}

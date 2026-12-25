@@ -3,7 +3,7 @@
 **Time box:** four full days / 96 hours from the owner's chosen start time  
 **Host:** Apple M5 Max, 128 GB unified memory  
 **Execution:** operator-supervised local runs; no background remote Mac access is assumed  
-**Status:** Day 1 inventory, shortlist, and small-model compatibility smoke started on 25 December 2026. Days 2–4 have not started. No role is approved.
+**Status:** Day 1 inventory and Days 2–4 measurable slices ran on 25 December 2026. No role is approved. The six-hour soak and 96-hour unattended run were not executed.
 
 ## 1. Purpose
 

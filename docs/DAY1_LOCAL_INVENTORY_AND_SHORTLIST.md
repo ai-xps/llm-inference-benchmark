@@ -82,7 +82,7 @@ LM Studio `lms load --estimate-only google/gemma-4-e4b` reported 8.95 GiB estima
 
 ## Download gate
 
-No download was executed. If later approved, the first missing artefacts to review are:
+Day 1 executed no download. A later 25 December 2026 operator instruction approved the missing artefacts. Day 2–4 evidence is in [DAY2_DAY4_CONSTELLATION_EVIDENCE.md](DAY2_DAY4_CONSTELLATION_EVIDENCE.md). The original Day 1 gate listed:
 
 1. `qwen3-embedding:0.6b`
 2. `bge-m3`

@@ -1,0 +1,41 @@
+{
+  "started_at_utc": "2026-12-25T21:46:40.611180+00:00",
+  "quality_claim": false,
+  "image_sha256": "9f4b64cdba088523b5759f62776c71723edb96704c112c6ea16110685d0e20f3",
+  "image_note": "Synthetic colour card without rendered invoice text. Tests VLM request path, not OCR accuracy.",
+  "memory_available_bytes_before": 77397409792,
+  "records": [
+    {
+      "runtime": "lm_studio",
+      "model": "google/gemma-4-e4b",
+      "load_return_code": 0,
+      "success": false,
+      "elapsed_ms": 2476.4,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_char_count": 0,
+      "contains_unknown_or_json": false
+    },
+    {
+      "runtime": "lm_studio",
+      "model": "qwen/qwen3-vl-8b",
+      "load_return_code": 0,
+      "success": true,
+      "elapsed_ms": 2055.7,
+      "output_sha256": "3b0578811f0484a5a8be1efc6e987d9ad8ba27c5b4974e116959b2e07423dd59",
+      "output_char_count": 60,
+      "contains_unknown_or_json": true
+    },
+    {
+      "runtime": "lm_studio",
+      "model": "qwen/qwen3.8-27b",
+      "load_return_code": 0,
+      "success": true,
+      "elapsed_ms": 3288.8,
+      "output_sha256": "5512c934e5cab2d323fc08c4c8c10dbf8538e49c62ee816098a25203e3f7eb1f",
+      "output_char_count": 87,
+      "contains_unknown_or_json": true
+    }
+  ],
+  "finished_at_utc": "2026-12-25T21:47:01.910308+00:00",
+  "success_count": 2
+}
