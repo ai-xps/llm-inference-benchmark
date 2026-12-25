@@ -23,7 +23,9 @@ Measure practical inference behaviour — time to first token, decode throughput
 4. Keep CPU, ROCm, and vLLM paths labelled and optional.
 5. Publish only results that were actually measured.
 
-Full objectives, non-goals, and acceptance criteria: [docs/PROJECT.md](docs/PROJECT.md).\n\nThe time-bounded [M5 Max High-Memory Research Programme](docs/M5_MAX_RESEARCH_PROGRAMME.md) extends the Apple Silicon track with a 32B capacity ladder, long-horizon stability protocol, domain-diverse workload catalogue and a future agent-shaped inference capacity work package. It preserves the current single-request runner boundary. See [DOMAIN_WORKLOAD_CATALOGUE.md](docs/DOMAIN_WORKLOAD_CATALOGUE.md), [the Qwen3-32B capacity config](benchmarks/apple-capacity-qwen3-32b.yaml), and [the bounded Apple soak runner](scripts/run_apple_soak.sh).
+Full objectives, non-goals, and acceptance criteria: [docs/PROJECT.md](docs/PROJECT.md).
+
+The time-bounded [M5 Max High-Memory Research Programme](docs/M5_MAX_RESEARCH_PROGRAMME.md) extends the Apple Silicon track with a 32B capacity ladder, long-horizon stability protocol, domain-diverse workload catalogue and a future agent-shaped inference capacity work package. It preserves the current single-request runner boundary. See [DOMAIN_WORKLOAD_CATALOGUE.md](docs/DOMAIN_WORKLOAD_CATALOGUE.md), [the Qwen3-32B capacity config](benchmarks/apple-capacity-qwen3-32b.yaml), and [the bounded Apple soak runner](scripts/run_apple_soak.sh).
 
 ## Current evidence
 
