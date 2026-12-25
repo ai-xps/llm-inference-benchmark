@@ -51,14 +51,14 @@ done
 [[ "$MAX_HOURS" =~ ^[1-9][0-9]*$ ]] || { echo "--hours must be a positive integer" >&2; exit 2; }
 [[ "$PAUSE_SECONDS" =~ ^[0-9]+$ ]] || { echo "--pause-seconds must be a non-negative integer" >&2; exit 2; }
 [[ "$MIN_FREE_GB" =~ ^[1-9][0-9]*$ ]] || { echo "--min-free-gb must be a positive integer" >&2; exit 2; }
-(("\${#CONFIGS[@]}" > 0)) || { echo "At least one config is required" >&2; exit 2; }
+((${#CONFIGS[@]} > 0)) || { echo "At least one config is required" >&2; exit 2; }
 
 if [[ "$(uname -s)" != "Darwin" || "$(uname -m)" != "arm64" ]]; then
   echo "This soak runner requires macOS on Apple Silicon (arm64)." >&2
   exit 2
 fi
 command -v uv >/dev/null 2>&1 || { echo "uv is required." >&2; exit 2; }
-for config in "\${CONFIGS[@]}"; do
+for config in "${CONFIGS[@]}"; do
   [[ -f "$config" ]] || { echo "Config not found: $config" >&2; exit 2; }
 done
 
@@ -72,7 +72,7 @@ grep -q "AC Power" <<<"$power_state" || {
 free_kb="$(df -Pk . | awk 'NR==2 {print $4}')"
 free_gb=$((free_kb / 1024 / 1024))
 ((free_gb >= MIN_FREE_GB)) || {
-  echo "Only \${free_gb} GB free; minimum is \${MIN_FREE_GB} GB." >&2
+  echo "Only ${free_gb} GB free; minimum is ${MIN_FREE_GB} GB." >&2
   exit 2
 }
 
@@ -112,7 +112,7 @@ check_stop_conditions() {
   free_now_kb="$(df -Pk . | awk 'NR==2 {print $4}')"
   free_now_gb=$((free_now_kb / 1024 / 1024))
   if ((free_now_gb < MIN_FREE_GB)); then
-    log "Free disk is \${free_now_gb} GB, below \${MIN_FREE_GB} GB; stopping."
+    log "Free disk is ${free_now_gb} GB, below ${MIN_FREE_GB} GB; stopping."
     return 1
   fi
 
@@ -127,7 +127,7 @@ check_stop_conditions() {
 
 log "Starting bounded Apple Silicon soak: max_hours=$MAX_HOURS pause_seconds=$PAUSE_SECONDS min_free_gb=$MIN_FREE_GB"
 log "Host: $(uname -a)"
-log "Configs: \${CONFIGS[*]}"
+log "Configs: ${CONFIGS[*]}"
 log "Results are append-only; this script does not download weights."
 
 uv run inference-bench doctor --backend mlx 2>&1 | tee -a "$log_file"
@@ -137,7 +137,7 @@ while (( $(date +%s) < deadline )); do
   cycle=$((cycle + 1))
   log "Starting cycle $cycle"
 
-  for config in "\${CONFIGS[@]}"; do
+  for config in "${CONFIGS[@]}"; do
     check_stop_conditions || break 2
     log "Running $config"
     uv run inference-bench run --config "$config" 2>&1 | tee -a "$log_file"
@@ -151,7 +151,7 @@ while (( $(date +%s) < deadline )); do
   ((remaining > 0)) || break
   sleep_for=$PAUSE_SECONDS
   ((sleep_for <= remaining)) || sleep_for=$remaining
-  log "Cycle $cycle complete; cooldown \${sleep_for}s"
+  log "Cycle $cycle complete; cooldown ${sleep_for}s"
   sleep "$sleep_for"
 done
 
