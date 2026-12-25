@@ -222,3 +222,125 @@ Return:
 - blockers, unsupported features, limitations, risks and next steps.
 
 Do not state "complete", "production-ready", "secure", "private", "cost-saving" or "multi-agent" unless the evidence supports the exact claim. First deliver the audit and safe foundation; then implement the highest-value local, measurable slice.
+
+
+## 14. Expanded model discovery — LM Studio and Ollama are first-class
+
+The original five model profiles remain strategic anchor roles, but they are no longer the full catalogue. Implement an extensible **role constellation** with 24 role definitions (R01–R24) from [docs/LOCAL_MODEL_CATALOGUE_AND_CONSTELLATION.md](../docs/LOCAL_MODEL_CATALOGUE_AND_CONSTELLATION.md). Models are plug-compatible candidates, not permanent assignments.
+
+Read and maintain these sources:
+- [LM Studio public catalogue](https://lmstudio.ai/models) and [local-only filter](https://lmstudio.ai/models?channel=local).
+- [Ollama library](https://ollama.com/search), including exact family tags and local/cloud designation.
+- [LM Studio native API](https://lmstudio.ai/docs/developer/rest/list).
+- [Ollama local inventory API](https://docs.ollama.com/api/tags) and [running model API](https://docs.ollama.com/api/ps).
+
+Do not treat a public catalogue listing as the user's installed inventory. At the start of the task, query local LM Studio and Ollama through the read-only script and reconcile exact model IDs, tags, digests, file sizes, formats, quantisation, context, model types and loaded state. The current public LM Studio catalogue snapshot reports 63 entries (53 local/10 cloud); the Ollama library is broader and tag-based. Both catalogues change, so record a dated snapshot and refresh before downloads.
+
+LM Studio:
+- Use `GET /api/v1/models` as the current native inventory API; compatibility fallback to `/api/v0/models` or `/v1/models` is allowed only when the current version requires it.
+- Read `lms ls`, `lms ps`, `lms get`, `lms load`, `lms unload` semantics from current docs.
+- Use `--mlx` / `--gguf` discovery filters on Apple where appropriate. Model load can set context, GPU offload and TTL; use estimate-only before loading large candidates.
+- Compare LM Studio MLX and llama.cpp/GGUF only with explicit runtime, quantisation and prompt-template provenance.
+- Prefer llmster/headless only after the local API and service lifecycle are validated.
+
+Ollama:
+- Use `GET /api/tags`, `GET /api/ps` and `POST /api/show` for local discovery/capabilities. Keep model IDs and exact tags.
+- Use `/api/chat` for tool workflows only after testing the exact model's tool-call formatting; use `/api/embed` for embedding models; use vision input only for supported VLMs.
+- Set context, keep-alive/TTL, queue and parallel-request limits explicitly. Capture loaded model size and actual memory telemetry.
+- Separate local tags from cloud variants. Any `:cloud` tag or remote Ollama endpoint is external processing, with separate policy, price and data-transfer approval.
+
+Do not automatically download all catalogue candidates. Start with already installed models; then shortlist a maximum of two per role and download one at a time after licence, file-size, runtime, memory and expected-value review. Avoid duplicate model copies in LM Studio and Ollama at the same time. Choose one serving owner per artifact.
+
+The catalogue is a discovery source, not an exhaustive universe. If a suitable model exists outside the current list, add it to the registry with evidence and provenance rather than expanding the dependency list without review.
+
+## 15. Expanded roles and model collaboration
+
+Use R01–R24 from the constellation document:
+- classification and policy triage;
+- routing and coordination;
+- structured extraction;
+- general knowledge and deep reasoning;
+- independent critic/verifier;
+- long-context analysis;
+- coding and secure code review;
+- SQL/data analysis and numeric explanation;
+- vision/document/video;
+- embedding, retrieval and reranking;
+- multilingual work;
+- graph extraction;
+- bounded planning and tool calling.
+
+Each model may implement several roles only if the exact artifact passes each role's evaluation. Do not hard-code the family as the role. Use a semantic profile key resolving to one exact runtime/model key and digest.
+
+Support at least these orchestration topologies:
+1. **Single specialist:** one model handles a simple, low-risk task.
+2. **Coordinator → specialist:** a small router invokes exactly one appropriate specialist.
+3. **Retrieve → synthesise → verify:** embedding/lexical retrieval, analyst synthesis and independent evidence checking.
+4. **Plan → execute tools → verify:** model proposes a plan; deterministic typed tools execute; critic checks results.
+5. **Fan-out/fan-in:** two or more independent specialists work in parallel under strict concurrency/memory budgets; a synthesiser reconciles outputs.
+6. **Vision → structure → validation:** VLM interprets pixels; schema/arithmetic/geometry tools validate the record; human reviews exceptions.
+7. **Code agent → sandbox → independent review:** coder creates patch; tests, lint and SAST execute; another family critiques the diff; human approves Git action.
+8. **Escalate/abstain:** small model fails threshold; try one larger model; if still unsupported, abstain or hand to a human.
+9. **Cross-runtime A/B:** run same compatible artifact under LM Studio and Ollama sequentially; never assume their native quantisation formats are equivalent.
+10. **Model ensemble as a last resort:** use only where independent agreement materially improves the quality gate more than the cost/latency penalty.
+
+Record the router's reason for choosing a model, rejected alternatives, memory estimate, confidence/uncertainty gate, latency budget and expected cost. LLMs cannot grant themselves tool permissions or alter policy.
+
+## 16. One hundred enterprise scenarios — required evaluation scope
+
+Use [docs/100_ENTERPRISE_SCENARIOS.md](../docs/100_ENTERPRISE_SCENARIOS.md) as the canonical scenario catalogue S001–S100. The scenarios cover private knowledge, software engineering, documents, finance, IT/security, data engineering, science/public services, customer operations, people/procurement, and energy/manufacturing/media/accessibility.
+
+Important:
+- Efficacy/effectiveness scores in that matrix are **prior hypotheses**, not measured findings. Preserve this label until real task evidence exists.
+- Run a deterministic contract/route/security smoke over all 100 scenarios, then run a selected, diverse model-backed subset. Do not attempt a wasteful 100 × all-models × 100 repetitions cross-product.
+- Prioritise the first 20 recommended cases in the catalogue, and broaden to at least 30 real-model scenarios on Day 3 where hardware and data permit.
+- Freeze datasets, correct answers, prompt hashes, output schemas, evaluation thresholds and split boundaries before execution.
+- Keep agent correctness, task quality, security, latency and memory as separate scoreboards.
+- Scenarios with high-impact actions (financial decisions, employee decisions, IAM/firewall/host containment, eligibility, identity verification) remain advisory or human-only; model output must not make the decision or execute the action.
+- Promote forecast values only when supported by sufficient samples, human labels and independent review.
+
+## 17. Four full days / 96-hour campaign
+
+Follow [docs/96_HOUR_MODEL_CONSTELLATION_TEST_CAMPAIGN.md](../docs/96_HOUR_MODEL_CONSTELLATION_TEST_CAMPAIGN.md) as the runbook. Day 1 discovers installed inventory and freezes baseline; Day 2 evaluates representative specialist models; Day 3 runs scenario/orchestration and failure-injection tests; Day 4 compares runtimes, tests residency, runs a supervised six-hour stability test if safe, and calculates local/enterprise economics.
+
+Do not say this campaign has started until the operator has launched it locally. Remote GitHub/Notion tooling cannot run or monitor the physical Mac for 96 hours. Report blockers in each daily checkpoint as soon as they are found; do not hide them until the final report. The campaign is 96 hours of staged work, not a licence for unattended multi-day stress testing.
+
+Use a dated run log after each day:
+- plan vs actual tests completed;
+- model artefact and digest;
+- successful/failed/timeout/OOM counts;
+- quality and system metrics;
+- memory/thermal/disk observations;
+- security findings;
+- cost observations;
+- blockers/concerns and recommended change;
+- GitHub commit/PR/CI status and Notion page link.
+
+## 18. Local runtime inventory utility
+
+The repository includes `scripts/discover_local_model_runtimes.py` and parser tests. Run it before selecting any model:
+
+```bash
+python scripts/discover_local_model_runtimes.py --output-dir artifacts/local-model-inventory
+```
+
+The script is deliberately read-only and loopback-only. It queries LM Studio `/api/v1/models` (with compatibility fallbacks) and Ollama `/api/tags` + `/api/ps`, with CLI fallbacks `lms ls`, `lms ps`, `ollama list`. It does not run inference, download models, load/unload models, inspect prompt contents or transmit data. Heuristic role labels are provisional.
+
+Run tests:
+```bash
+uv run pytest tests/test_local_model_inventory.py
+uv run ruff check scripts/discover_local_model_runtimes.py tests/test_local_model_inventory.py
+python -m py_compile scripts/discover_local_model_runtimes.py
+```
+
+## 19. Synchronised outputs after each gate
+
+Update GitHub and Notion after Day 1, Day 2, Day 3 and Day 4, not only at the end:
+- local inventory and candidate shortlist;
+- exact model profile registry and role approvals;
+- scenario smoke coverage and model-backed scorecards;
+- orchestration traces, reliability and security findings;
+- runtime comparison, memory policy, soak and cost report;
+- affected AI-XPS project pages and the AI Engineering Bridge capability map.
+
+Use focused commits/PR updates on the existing work branch. Verify CI. Never push to main, merge, expose the server or provision paid cloud resources without explicit approval. The final Notion update must distinguish public-catalogue findings, local inventory, installed/loaded state, tested model capability, approved profile and blocked work.
