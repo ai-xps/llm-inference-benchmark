@@ -1,5 +1,8 @@
 # LLM Inference Benchmark
 
+
+Portfolio context: see the [AI-XPS Portfolio Capability Map](https://github.com/ai-xps/ai-engineering-bridge/blob/main/PORTFOLIO_CAPABILITY_MAP.md) for this repository's role, related engineering capabilities, reviewer evidence and current claim boundaries.
+
 Public repository: [https://github.com/ai-xps/llm-inference-benchmark](https://github.com/ai-xps/llm-inference-benchmark)
 
 A reproducible local benchmark for open-weight language-model inference on Apple Silicon and labelled non-Apple hardware.
