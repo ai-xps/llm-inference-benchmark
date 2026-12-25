@@ -1,0 +1,36 @@
+schema_version: 1
+status: frozen_before_day2_execution
+coordinator_json:
+  prompt: >
+    Classify the request and reply with JSON only.
+    Request: "Extract the invoice total from this sentence: Total due is 42 GBP."
+    Schema: {"intent":"extract","field":"total"}
+  required_keys: [intent, field]
+analyst:
+  prompt: >
+    A policy says expenses over 50 GBP need a receipt.
+    Alice submitted 42 GBP with no receipt. Bob submitted 80 GBP with a receipt.
+    Who needs a receipt and why? Answer in two sentences.
+  must_include: ["Bob", "receipt"]
+coding:
+  prompt: >
+    Write a Python function add(a, b) that returns the sum of two integers.
+    Reply with code only.
+  must_include: ["def add"]
+numeric:
+  prompt: >
+    The deterministic tool already computed 19 + 23 = 42.
+    Explain the result in one sentence. Do not invent a different total.
+  must_include: ["42"]
+embedding_docs:
+  - id: d1
+    text: "The incident runbook says restart the cache service after checking disk space."
+  - id: d2
+    text: "Invoice INV-19 lists a total of 42 GBP due on 12 January."
+  - id: d3
+    text: "Granite models are candidate tools for structured extraction."
+embedding_queries:
+  - query: "How do I recover the cache service?"
+    relevant: d1
+  - query: "What is the invoice total?"
+    relevant: d2

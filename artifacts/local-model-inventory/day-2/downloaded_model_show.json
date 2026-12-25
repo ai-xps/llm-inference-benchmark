@@ -1,0 +1,83 @@
+{
+  "captured_at_utc": "2026-12-25T21:42:34.898587+00:00",
+  "models": [
+    {
+      "name": "qwen3-embedding:0.6b",
+      "capabilities": [
+        "tools",
+        "thinking",
+        "embedding"
+      ],
+      "family": "qwen3",
+      "parameter_size": "595.78M",
+      "quantization_level": "Q8_0",
+      "format": "gguf",
+      "license_first_line": null,
+      "license_chars": 0
+    },
+    {
+      "name": "bge-m3:latest",
+      "capabilities": [
+        "embedding"
+      ],
+      "family": "bert",
+      "parameter_size": "566.70M",
+      "quantization_level": "F16",
+      "format": "gguf",
+      "license_first_line": "MIT License",
+      "license_chars": 1068
+    },
+    {
+      "name": "granite4:350m",
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "family": "granite",
+      "parameter_size": "352.38M",
+      "quantization_level": "BF16",
+      "format": "gguf",
+      "license_first_line": "",
+      "license_chars": 11358
+    },
+    {
+      "name": "granite4:3b",
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "family": "granite",
+      "parameter_size": "3.4B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf",
+      "license_first_line": "",
+      "license_chars": 11358
+    },
+    {
+      "name": "qllama/bge-reranker-v2-m3:latest",
+      "capabilities": [
+        "completion"
+      ],
+      "family": "bert",
+      "parameter_size": "567.75M",
+      "quantization_level": "Q8_0",
+      "format": "gguf",
+      "license_first_line": null,
+      "license_chars": 0
+    },
+    {
+      "name": "devstral-small-2:latest",
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools"
+      ],
+      "family": "mistral3",
+      "parameter_size": "24.0B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf",
+      "license_first_line": null,
+      "license_chars": 0
+    }
+  ]
+}

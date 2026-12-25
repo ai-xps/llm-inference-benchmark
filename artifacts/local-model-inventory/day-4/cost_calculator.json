@@ -1,0 +1,42 @@
+{
+  "generated_at_utc": "2026-12-25T21:18:32.277849+00:00",
+  "price_sheet": {
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "fetched_on": "2026-12-25",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "models": {
+      "gpt-6-luna": {
+        "input": 0.1,
+        "output": 0.5,
+        "cached_input": 0.01
+      },
+      "gpt-4.1-mini": {
+        "input": 0.4,
+        "output": 1.6,
+        "cached_input": 0.1
+      },
+      "gpt-4.1": {
+        "input": 2.0,
+        "output": 8.0,
+        "cached_input": 0.5
+      }
+    }
+  },
+  "cloud": {
+    "model": "gpt-6-luna",
+    "input_tokens": 2000,
+    "output_tokens": 128,
+    "input_cost_usd": 0.0002,
+    "output_cost_usd": 6.4e-05,
+    "total_cost_usd": 0.000264
+  },
+  "local": {
+    "kwh": null,
+    "tariff_gbp_per_kwh": null,
+    "electricity_cost_gbp": null,
+    "note": "Local electricity cost is null until measured kWh and the operator tariff are supplied."
+  },
+  "savings_claim": false,
+  "quality_parity_required_before_savings": true
+}

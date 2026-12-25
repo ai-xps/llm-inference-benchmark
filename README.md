@@ -25,6 +25,8 @@ Measure practical inference behaviour — time to first token, decode throughput
 
 Full objectives, non-goals, and acceptance criteria: [docs/PROJECT.md](docs/PROJECT.md).
 
+The time-bounded [M5 Max High-Memory Research Programme](docs/M5_MAX_RESEARCH_PROGRAMME.md) extends the Apple Silicon track with a 32B capacity ladder, long-horizon stability protocol, domain-diverse workload catalogue and a future agent-shaped inference capacity work package. It preserves the current single-request runner boundary. See [DOMAIN_WORKLOAD_CATALOGUE.md](docs/DOMAIN_WORKLOAD_CATALOGUE.md), the [Qwen3-32B 4-bit config](benchmarks/apple-capacity-qwen3-32b.yaml), the [Qwen3-32B BF16 config](benchmarks/apple-capacity-qwen3-32b-bf16.yaml), the [explicit disk-guarded preparation helper](scripts/prepare_qwen3_32b_apple.py), and the [bounded Apple soak runner](scripts/run_apple_soak.sh).
+
 ## Current evidence
 
 Recorded 22–25 December 2026 from real local MLX runs on an Apple M5 Max. Historical 10-run Apple JSONL is preserved. Details: [docs/RESULTS.md](docs/RESULTS.md) and [reports/verification_report.md](reports/verification_report.md).
@@ -104,6 +106,28 @@ uv run inference-bench run --config benchmarks/context_length.yaml
 uv run inference-bench report
 ```
 
+## Optional long-horizon Apple Silicon soak
+
+After preparing all model artefacts, run a bounded soak on AC power:
+
+```bash
+bash scripts/run_apple_soak.sh --hours 6
+# After preparing and reviewing Qwen3-32B artefacts:
+bash scripts/run_apple_soak.sh --hours 6 benchmarks/apple-capacity-qwen3-32b.yaml
+```
+
+The runner never downloads weights, stops if AC power is lost or free disk falls below its threshold, writes timestamped logs under `logs/apple-soak/`, and can be stopped with Ctrl-C or `touch .stop-apple-soak`.
+
+Prepare the Qwen3-32B artefacts separately and explicitly (the helper checks free disk and the downloaded licence):
+
+```bash
+uv run python scripts/prepare_qwen3_32b_apple.py --variant 4bit --confirm-download
+uv run inference-bench run --config benchmarks/apple-capacity-qwen3-32b.yaml
+# Only after reviewing the 4-bit run and confirming disk/memory headroom:
+uv run python scripts/prepare_qwen3_32b_apple.py --variant bf16
+uv run inference-bench run --config benchmarks/apple-capacity-qwen3-32b-bf16.yaml
+```
+
 ## Hardware status
 
 Read [reports/verification_report.md](reports/verification_report.md) for the commands that were actually executed on the publishing host.
@@ -117,3 +141,36 @@ Read [reports/verification_report.md](reports/verification_report.md) for the co
 ## Licence
 
 Repository code: MIT. Model weights keep their own licences, recorded in [configs/models.yaml](configs/models.yaml). Weights are not committed.
+
+
+## Enterprise local AI systems programme
+
+The M5 Max workstream now includes the enterprise local AI architecture, five candidate model profiles, workload orchestration patterns, security/economics controls and the cross-portfolio Cursor implementation brief.
+
+- [M5 Max Enterprise Local AI Systems Playbook](docs/M5_MAX_ENTERPRISE_LOCAL_AI_PLAYBOOK.md)
+- [Five-profile model manifest (design-only)](research/local_ai_model_profiles.yaml)
+- [Cursor Master Prompt — M5 Max Enterprise Local AI Systems](prompts/CURSOR_MASTER_PROMPT_M5_MAX_ENTERPRISE_LOCAL_AI.md)
+- [M5 Max High-Memory Research Programme](docs/M5_MAX_RESEARCH_PROGRAMME.md)
+- [Domain Workload Catalogue](docs/DOMAIN_WORKLOAD_CATALOGUE.md)
+
+The five models are research candidates, not verified winners. The current inference runner remains single-request; model serving, residency and multi-agent orchestration require separate implementations and measurements.
+
+
+## LM Studio and Ollama model constellation
+
+The five original anchor profiles now expand into a 24-role candidate constellation and 100 enterprise scenarios. The public catalogues are discovery sources; the script reads the actual local inventory.
+
+- [LM Studio + Ollama model catalogue and role constellation](docs/LOCAL_MODEL_CATALOGUE_AND_CONSTELLATION.md)
+- [100 enterprise scenarios and evaluation contracts](docs/100_ENTERPRISE_SCENARIOS.md)
+- [96-hour test campaign](docs/96_HOUR_MODEL_CONSTELLATION_TEST_CAMPAIGN.md)
+- [Read-only local runtime inventory script](scripts/discover_local_model_runtimes.py)
+- [24-role candidate registry (design-only)](research/model_constellation_registry.yaml)
+- [Cursor master prompt — full expanded instructions](prompts/CURSOR_MASTER_PROMPT_M5_MAX_ENTERPRISE_LOCAL_AI.md)
+
+Inventory command: `python scripts/discover_local_model_runtimes.py --output-dir artifacts/local-model-inventory`
+
+Day 1 local evidence: [docs/DAY1_LOCAL_INVENTORY_AND_SHORTLIST.md](docs/DAY1_LOCAL_INVENTORY_AND_SHORTLIST.md)
+
+Day 2–4 local evidence: [docs/DAY2_DAY4_CONSTELLATION_EVIDENCE.md](docs/DAY2_DAY4_CONSTELLATION_EVIDENCE.md)
+
+The scenario fit scores are hypotheses, not results. The inventory utility does not download or load models. Day 1 later ran a separate small-model compatibility smoke of already installed artefacts. Days 2–4 downloaded six approved models and ran screening, contract smoke, bounded orchestration and an indicative runtime comparison. No role is approved.

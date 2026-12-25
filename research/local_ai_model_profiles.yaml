@@ -1,0 +1,82 @@
+# Design-only manifest. Not consumed by the current inference-bench runner.
+# Resolve and freeze model revisions + artefact hashes before downloads.
+schema_version: 1
+host:
+  target: Apple MacBook Pro M5 Max
+  unified_memory_gb: 128
+  reserve_headroom_gib: 18
+  memory_policy: measured_dynamic_budget
+  default_heavy_model_concurrency: 1
+profiles:
+  - id: P1_coordinator
+    model: Qwen/Qwen3-8B
+    source_revision: b968826d9c46dd6066d109eabc6255188de91218
+    runtime: mlx-lm
+    quantisation: mlx_affine_4bit
+    comparison_variant: mlx_affine_8bit
+    group_size: 64
+    role: router_classifier_extractor
+    workloads: [intent_routing, sensitivity_classification, structured_extraction, short_summaries]
+    residency: preferred_warm
+    concurrency: begin_at_1_then_bounded_load_test
+  - id: P2_deep_analyst
+    model: Qwen/Qwen3-32B
+    source_revision: 9216db5781bf21249d130ec9da846c4624c16137
+    runtime: mlx-lm
+    quantisation: mlx_affine_4bit
+    comparison_variant: bfloat16
+    native_context_tokens: 32768
+    role: complex_reasoning_and_synthesis
+    workloads: [policy_analysis, long_document_synthesis, evidence_review, operations_analysis]
+    residency: on_demand_exclusive_heavy_slot
+    concurrency: 1_initial
+  - id: P3_coding_specialist
+    source_model: Qwen/Qwen3-Coder-Next
+    mlx_conversion: mlx-community/Qwen3-Coder-Next-4bit
+    candidate_conversion_size_gb: 44.8
+    source_revision: resolve_and_pin_before_download
+    conversion_revision: resolve_and_pin_before_download
+    runtime: mlx-lm
+    quantisation: mlx_4bit
+    total_parameters_b: 80
+    activated_parameters_b: 3
+    native_context_tokens: 262144
+    initial_test_contexts: [8192, 16384, 32768]
+    role: repository_engineering
+    workloads: [codebase_analysis, code_generation, test_authoring, refactoring, code_review]
+    residency: on_demand_exclusive_heavy_slot
+    concurrency: 1_initial
+  - id: P4_visual_document
+    source_model: Qwen/Qwen3-VL-8B-Instruct
+    mlx_conversion: mlx-community/Qwen3-VL-8B-Instruct-4bit
+    candidate_conversion_size_gb: 5.76
+    source_revision: resolve_and_pin_before_download
+    conversion_revision: resolve_and_pin_before_download
+    runtime: mlx-vlm
+    quantisation: mlx_4bit
+    role: visual_document_analyst
+    workloads: [scans, screenshots, diagrams, page_extraction, image_grounding]
+    residency: on_demand_specialist
+    concurrency: 1_initial
+  - id: P5_retrieval
+    source_model: Qwen/Qwen3-Embedding-0.6B
+    mlx_conversion: mlx-community/Qwen3-Embedding-0.6B-8bit
+    candidate_conversion_size_gb: 0.633
+    source_revision: resolve_and_pin_before_download
+    conversion_revision: resolve_and_pin_before_download
+    runtime: mlx_embeddings
+    quantisation: mlx_8bit
+    embedding_dimension: 1024
+    native_context_tokens: 32768
+    role: private_semantic_retrieval
+    workloads: [enterprise_rag, code_search, document_retrieval, project_memory]
+    residency: preferred_warm_if_memory_pressure_allows
+    concurrency: benchmark_before_enable
+serving:
+  status: proposed_not_implemented
+  candidates: [mlx_lm_server, omlx, mlx_serve]
+  decision_rule: benchmark_correctness_stability_observability_footprint_and_maintenance
+cost_accounting:
+  baseline: dated_provider_price_sheet
+  local: measured_energy_plus_storage_support_and_amortisation
+  no_savings_claim_without: [frozen_workload, quality_gate, cost_snapshot, local_tco, measured_volume]

@@ -1,0 +1,37 @@
+# Approved Day 2 download plan. User instruction on 25 December 2026: proceed.
+# Pull one model at a time. Do not pull 120B-class or cloud tags.
+schema_version: 1
+host_free_disk_gib_observed: 852
+minimum_free_disk_gib: 40
+models:
+  - tag: qwen3-embedding:0.6b
+    catalogue_size: 639MB
+    licence: Apache-2.0
+    role: R18_embedding_specialist
+    source: https://ollama.com/library/qwen3-embedding
+  - tag: bge-m3
+    catalogue_size: 1.2GB
+    licence: MIT
+    role: R18_embedding_specialist
+    source: https://ollama.com/library/bge-m3
+  - tag: granite4:350m
+    catalogue_size: 708MB
+    licence: Apache-2.0
+    role: R01_fast_intent_classifier
+    source: https://ollama.com/library/granite4
+  - tag: granite4:3b
+    catalogue_size: 2.1GB
+    licence: Apache-2.0
+    role: R04_structured_extractor
+    source: https://ollama.com/library/granite4
+  - tag: qllama/bge-reranker-v2-m3
+    catalogue_size: 636MB
+    licence: MIT
+    role: R20_reranker
+    source: https://ollama.com/qllama/bge-reranker-v2-m3
+    note: Community quantisation of BAAI/bge-reranker-v2-m3. Runtime support must be verified after pull.
+  - tag: devstral-small-2
+    catalogue_size: 15GB
+    licence: Apache-2.0
+    role: R09_coding_specialist
+    source: https://ollama.com/library/devstral-small-2

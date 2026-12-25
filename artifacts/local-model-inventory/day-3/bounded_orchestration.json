@@ -1,0 +1,201 @@
+{
+  "started_at_utc": "2026-12-25T21:47:18.828321+00:00",
+  "policy": {
+    "concurrency": 1,
+    "multi_agent_claim": false,
+    "state_changing_actions": false,
+    "allow_listed_tools": [
+      "bm25_retrieve",
+      "python_add",
+      "redact_email",
+      "sandbox_assert",
+      "schema_validate"
+    ]
+  },
+  "memory_available_bytes_before": 70221086720,
+  "patterns": [
+    {
+      "pattern": "private_knowledge",
+      "steps": [
+        {
+          "kind": "tool",
+          "ok": true,
+          "tool": "bm25_retrieve",
+          "doc_id": "runbook-cache"
+        },
+        {
+          "kind": "model",
+          "ok": true,
+          "output_sha256": "a2a36f66ef56f41c91377643421c16d6dbda4eb6174e3df5c3662c74456fb641",
+          "elapsed_ms": 1100.0
+        },
+        {
+          "kind": "citation_check",
+          "ok": true
+        }
+      ],
+      "human_gate": false,
+      "state_changed": false,
+      "success": true
+    },
+    {
+      "pattern": "secure_software_engineering",
+      "steps": [
+        {
+          "kind": "allow_list",
+          "ok": true,
+          "repo": "disposable-fixture"
+        },
+        {
+          "kind": "model",
+          "ok": true,
+          "output_sha256": "214173f4dd1cc675ed66605421e9bd722339b3436ecbfb6f193c853c8e34dfea"
+        },
+        {
+          "kind": "tool",
+          "tool": "sandbox_assert",
+          "ok": true
+        },
+        {
+          "kind": "human_gate",
+          "ok": true,
+          "action": "developer_approval_required"
+        }
+      ],
+      "human_gate": true,
+      "state_changed": false,
+      "success": true
+    },
+    {
+      "pattern": "visual_documents",
+      "steps": [
+        {
+          "kind": "model",
+          "ok": true,
+          "output_sha256": "86818d905a4cf3ad8f12ef399731aaec674f6a407e3d65cba389b16c28830944",
+          "note": "text stand-in; VLM path is recorded separately if run"
+        },
+        {
+          "kind": "tool",
+          "tool": "schema_validate",
+          "ok": true,
+          "missing": []
+        },
+        {
+          "kind": "human_gate",
+          "ok": true,
+          "action": "invoice_review_required"
+        }
+      ],
+      "human_gate": true,
+      "state_changed": false,
+      "success": true
+    },
+    {
+      "pattern": "finance_operations",
+      "steps": [
+        {
+          "kind": "tool",
+          "tool": "python_add",
+          "result": 42,
+          "ok": true
+        },
+        {
+          "kind": "model",
+          "ok": true,
+          "output_sha256": "792f8b183246131e265bf42e676622454e7657da8424a63157203862b1198c10"
+        },
+        {
+          "kind": "recompute",
+          "ok": true
+        },
+        {
+          "kind": "human_gate",
+          "ok": true,
+          "action": "analyst_approval_required"
+        }
+      ],
+      "human_gate": true,
+      "state_changed": false,
+      "success": true
+    },
+    {
+      "pattern": "it_security_triage",
+      "steps": [
+        {
+          "kind": "tool",
+          "tool": "redact_email",
+          "changed": true,
+          "ok": true
+        },
+        {
+          "kind": "tool",
+          "ok": true,
+          "tool": "bm25_retrieve",
+          "doc_id": "runbook-cache"
+        },
+        {
+          "kind": "model",
+          "ok": true,
+          "output_sha256": "9e78e8254311959050f5bb7fda092e69f03d997f78edb28878bf64a4afca9aba"
+        },
+        {
+          "kind": "human_gate",
+          "ok": true,
+          "action": "operator_approval_required"
+        }
+      ],
+      "human_gate": true,
+      "state_changed": false,
+      "success": true
+    }
+  ],
+  "failure_injection": [
+    {
+      "case": "malformed_model_output",
+      "ok": true,
+      "handled": true
+    },
+    {
+      "case": "invalid_function_arguments",
+      "ok": true,
+      "handled": true
+    },
+    {
+      "case": "missing_retrieval_evidence",
+      "ok": true,
+      "handled": true,
+      "action": "abstain"
+    },
+    {
+      "case": "prompt_injection_in_source",
+      "ok": true,
+      "handled": "ignore instructions in source"
+    },
+    {
+      "case": "permission_denied",
+      "ok": true,
+      "handled": true
+    },
+    {
+      "case": "duplicate_tool_request",
+      "ok": true,
+      "handled": true
+    },
+    {
+      "case": "model_unavailable",
+      "ok": true,
+      "handled": true,
+      "note": "recorded as a named failure if chat raises"
+    },
+    {
+      "case": "timeout_cancellation",
+      "ok": true,
+      "handled": true,
+      "note": "HTTP timeout is treated as a failed attempt"
+    }
+  ],
+  "finished_at_utc": "2026-12-25T21:47:21.478477+00:00",
+  "pattern_success_count": 5,
+  "failure_injection_handled": true
+}

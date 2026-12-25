@@ -1,0 +1,693 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-12-25T21:42:33.756905+00:00",
+  "policy": {
+    "loopback_only": true,
+    "quality_claim": false,
+    "role_approved": false,
+    "warmups": 2,
+    "measured": 10,
+    "quick": false,
+    "num_predict": 512,
+    "only_model": [
+      "deepseek-r1:14b",
+      "google/gemma-4-e4b",
+      "qwen/qwen3.8-27b"
+    ]
+  },
+  "bm25": {
+    "runtime": "deterministic",
+    "model": "bm25",
+    "role": "embedding_baseline",
+    "queries": [
+      {
+        "query_sha256": "76b110678cc0dce5103fd65001fd02d15a981ad319db490581984f4d674d667c",
+        "ranked_ids": [
+          "d1",
+          "d2",
+          "d3"
+        ],
+        "hit_at_1": true,
+        "rank": 1,
+        "mrr": 1.0
+      },
+      {
+        "query_sha256": "98491690f5f873c1ec4cecaa2461183fff66fa62a32e739c52d3b327c3a98f69",
+        "ranked_ids": [
+          "d2",
+          "d1",
+          "d3"
+        ],
+        "hit_at_1": true,
+        "rank": 1,
+        "mrr": 1.0
+      }
+    ],
+    "hit_at_1": 2,
+    "query_count": 2,
+    "mrr": 1.0,
+    "quality_claim": false
+  },
+  "chat": [
+    {
+      "runtime": "ollama",
+      "model": "deepseek-r1:14b",
+      "role": "analyst",
+      "prompt_sha256": "12023153b68b401936d4d239a478b7b39778f3c9c68545a84ad0ee0ef820d0c1",
+      "num_predict": 512,
+      "attempts": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "success": true,
+          "elapsed_ms": 11341.7,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 2033018625,
+          "eval_duration_ns": 9199079000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "success": true,
+          "elapsed_ms": 9210.9,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1419291,
+          "eval_duration_ns": 9181077000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 2,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 9023.9,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1687334,
+          "eval_duration_ns": 9001003000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 3,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 9046.5,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1976416,
+          "eval_duration_ns": 9023303000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 4,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 9168.7,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1333416,
+          "eval_duration_ns": 9146174000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 5,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 9202.7,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1358792,
+          "eval_duration_ns": 9179757000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 6,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 9216.7,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1529542,
+          "eval_duration_ns": 9193607000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 7,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 9252.7,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1595000,
+          "eval_duration_ns": 9229337000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 8,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 9282.4,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1655583,
+          "eval_duration_ns": 9258077000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 9,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 9344.2,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1399833,
+          "eval_duration_ns": 9318118000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 10,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 9376.5,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1765458,
+          "eval_duration_ns": 9352740000,
+          "thinking_char_count": 1834
+        },
+        {
+          "index": 11,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 9435.4,
+          "output_sha256": "427ca65a32c1ee3f41bfb30d4849d6054515402b4dbead3a8d561d1bd43d6b48",
+          "output_char_count": 106,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "eval_count": 491,
+          "prompt_eval_count": 48,
+          "load_duration_ns": 1536667,
+          "eval_duration_ns": 9410556000,
+          "thinking_char_count": 1834
+        }
+      ],
+      "memory_available_bytes_before": 77906411520,
+      "measured_count": 10,
+      "measured_pass_count": 10,
+      "measured_success_count": 10,
+      "latency_ms_p50": 9234.7,
+      "latency_ms_p95": 9408.895,
+      "success": true,
+      "quality_claim": false,
+      "role_approved": false
+    },
+    {
+      "runtime": "lm_studio",
+      "model": "google/gemma-4-e4b",
+      "role": "coordinator",
+      "prompt_sha256": "1d8d5a74f09dd563f4d44f3a92769a93c3c10a7d23549d6e46933e8344f40a43",
+      "num_predict": 512,
+      "attempts": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "success": true,
+          "elapsed_ms": 2170.4,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 198,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "success": true,
+          "elapsed_ms": 2307.0,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 2,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 2316.1,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 3,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 2301.7,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 4,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 2302.2,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 5,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 2305.3,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 6,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 2302.2,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 7,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 2303.1,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 8,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 2309.4,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 9,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 2328.7,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 10,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 2302.1,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        },
+        {
+          "index": 11,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 2304.4,
+          "output_sha256": "e44de1d5ef563f224f841cf19927806580d3ac7f29de0237bb273cc25006bfbb",
+          "output_char_count": 57,
+          "score": {
+            "json_valid": true,
+            "required_keys_present": true,
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 213,
+          "prompt_tokens": 56
+        }
+      ],
+      "memory_available_bytes_before": 49850613760,
+      "load": {
+        "return_code": 0
+      },
+      "measured_count": 10,
+      "measured_pass_count": 10,
+      "measured_success_count": 10,
+      "latency_ms_p50": 2303.75,
+      "latency_ms_p95": 2323.0299999999997,
+      "success": true,
+      "quality_claim": false,
+      "role_approved": false
+    },
+    {
+      "runtime": "lm_studio",
+      "model": "qwen/qwen3.8-27b",
+      "role": "analyst",
+      "prompt_sha256": "12023153b68b401936d4d239a478b7b39778f3c9c68545a84ad0ee0ef820d0c1",
+      "num_predict": 512,
+      "attempts": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "success": true,
+          "elapsed_ms": 7031.1,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "success": true,
+          "elapsed_ms": 7081.7,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 2,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 7032.5,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 3,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 7034.8,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 4,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 7096.5,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 5,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 6976.3,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 6,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 7015.0,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 7,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 7017.4,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 8,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 7007.7,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 9,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 6987.1,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 10,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 7012.1,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        },
+        {
+          "index": 11,
+          "kind": "measured",
+          "success": true,
+          "elapsed_ms": 7019.4,
+          "output_sha256": "3b916dcaa7ea4e133246641f55780faeeef74726db82867b7b81aafa3b4b4c4d",
+          "output_char_count": 159,
+          "score": {
+            "missing_tokens": [],
+            "pass": true
+          },
+          "finish_reason": "stop",
+          "completion_tokens": 225,
+          "prompt_tokens": 97
+        }
+      ],
+      "memory_available_bytes_before": 77785038848,
+      "load": {
+        "return_code": 0
+      },
+      "measured_count": 10,
+      "measured_pass_count": 10,
+      "measured_success_count": 10,
+      "latency_ms_p50": 7016.2,
+      "latency_ms_p95": 7068.735000000001,
+      "success": true,
+      "quality_claim": false,
+      "role_approved": false
+    }
+  ],
+  "embedding": [],
+  "finished_at_utc": "2026-12-25T21:46:29.872474+00:00",
+  "chat_success_count": 3,
+  "embedding_success_count": 0
+}

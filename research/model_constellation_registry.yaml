@@ -1,0 +1,129 @@
+schema_version: 1
+name: ai_xps_local_model_constellation
+status: candidate_registry_not_production_policy
+host:
+  target: apple_m5_max
+  unified_memory_gb: 128
+  default_headroom_gib: 18
+  initial_heavy_model_concurrency: 1
+  allow_simultaneous_duplicate_runtime_copies: false
+  cloud_default: deny
+runtime_discovery:
+  lm_studio:
+    base_url: http://127.0.0.1:1234
+    inventory_endpoint: /api/v1/models
+    compatibility_fallbacks: [/api/v0/models, /v1/models]
+  ollama:
+    base_url: http://127.0.0.1:11434
+    inventory_endpoint: /api/tags
+    loaded_endpoint: /api/ps
+    details_endpoint: /api/show
+profiles:
+  - id: R01_fast_intent_classifier
+    purpose: intent_classification_and_route_hint
+    candidates: [granite4:350m, granite4:1b, functiongemma, gemma4:e2b]
+    role_status: candidate
+    output_contract: strict_json
+  - id: R02_sensitivity_triage
+    purpose: advisory_sensitivity_classification
+    candidates: [granite4:3b, gemma4:e4b, qwen3:8b]
+    role_status: candidate
+    hard_gate: deterministic_policy_must_override_model
+  - id: R03_general_coordinator
+    purpose: request_decomposition_and_specialist_dispatch
+    candidates: [qwen3:8b, qwen3.8:27b, gemma4:12b]
+    role_status: candidate
+  - id: R04_structured_extractor
+    purpose: schema_constrained_text_extraction
+    candidates: [granite4:3b, granite4:8b, qwen3:8b, gemma4:e4b]
+    role_status: candidate
+  - id: R05_general_assistant
+    purpose: general_business_and_research_assistance
+    candidates: [gemma4:12b, qwen3.8:27b, qwen4:35b-a3b]
+    role_status: candidate
+  - id: R06_deep_analyst
+    purpose: complex_reasoning_and_synthesis
+    candidates: [qwen4:35b-a3b, qwen3.8:27b, gemma4:26b, gemma4:31b]
+    role_status: candidate
+  - id: R07_independent_critic
+    purpose: independent_claim_and_output_review
+    candidates: [granite4:8b, gemma4:12b, qwen3.8:27b]
+    role_status: candidate
+    hard_gate: prefer_different_model_family_from_generator
+  - id: R08_long_context_analyst
+    purpose: long_document_synthesis
+    candidates: [qwen3.8:27b, qwen4:35b-a3b, gemma4:26b, gemma4:31b]
+    role_status: candidate
+    hard_gate: test_real_context_memory_and_quality_not_advertised_maximum
+  - id: R09_coding_specialist
+    purpose: repository_analysis_and_patch_generation
+    candidates: [qwen3-coder:30b, qwen3-coder-next, devstral-small-2:24b]
+    role_status: candidate
+  - id: R10_senior_coding_specialist
+    purpose: difficult_multi_file_and_long_horizon_software_tasks
+    candidates: [qwen3-coder-next, devstral-2:123b, mistral5-nano]
+    role_status: stretch_candidate
+    hard_gate: total_weights_and_kv_memory_must_fit
+  - id: R11_code_security_reviewer
+    purpose: independent_diff_review_and_security_explanation
+    candidates: [granite4:8b, qwen3.8:27b, gemma4:12b]
+    role_status: candidate
+    hard_gate: deterministic_sast_and_tests_remain_authoritative
+  - id: R12_sql_data_analyst
+    purpose: read_only_sql_drafting_and_explanation
+    candidates: [qwen3-coder:30b, granite4:8b, qwen4:35b-a3b]
+    role_status: candidate
+    hard_gate: read_only_sql_parser_and_database_acl
+  - id: R13_numeric_reasoning
+    purpose: explain_deterministic_calculations
+    candidates: [qwen4:35b-a3b, gemma4:26b, qwen3.8:27b]
+    role_status: candidate
+    hard_gate: python_or_sql_is_source_of_numeric_truth
+  - id: R14_visual_document_analyst
+    purpose: page_screenshot_diagram_and_form_interpretation
+    candidates: [gemma4:12b, qwen3.8:27b, qwen4:35b-a3b, devstral-small-2:24b]
+    role_status: candidate
+  - id: R15_lightweight_vision_triage
+    purpose: low_latency_image_and_video_screening
+    candidates: [lfm3-vl:2b, gemma4:e2b, gemma4:e4b]
+    role_status: candidate
+  - id: R16_large_multimodal_analyst
+    purpose: complex_visual_multimodal_reasoning
+    candidates: [mistral5-nano, nemotron3.5-super-vl, muse-glimmer-1.5-30b]
+    role_status: stretch_candidate
+  - id: R17_video_summariser
+    purpose: timestamped_video_understanding
+    candidates: [qwen3.8:27b, lfm3-vl:2b, gemma4]
+    role_status: candidate
+    hard_gate: verify_video_support_in_exact_runtime_and_interface
+  - id: R18_embedding_specialist
+    purpose: semantic_and_multilingual_embeddings
+    candidates: [qwen3-embedding:0.6b, qwen3-embedding:4b, qwen3-embedding:8b, bge-m3, embeddinggemma]
+    role_status: candidate
+  - id: R19_code_document_retrieval
+    purpose: code_and_document_semantic_search
+    candidates: [qwen3-embedding:0.6b, qwen3-embedding:4b, bge-m3]
+    role_status: candidate
+  - id: R20_reranker
+    purpose: cross_encoder_candidate_reranking
+    candidates: [bge_reranker_candidate_requires_runtime_verification, qwen3_reranker_candidate_requires_runtime_verification]
+    role_status: discovery_only
+    hard_gate: do_not_assume_chat_model_is_a_reranker
+  - id: R21_multilingual_translator
+    purpose: translation_and_cross_language_normalisation
+    candidates: [qwen3.8:27b, gemma4:12b, qwen4:35b-a3b]
+    role_status: candidate
+  - id: R22_knowledge_graph_extractor
+    purpose: entity_and_relation_proposals_for_schema_validation
+    candidates: [qwen3:8b, granite4:8b, qwen3.8:27b]
+    role_status: candidate
+    hard_gate: graph_schema_and_source_provenance_validation
+  - id: R23_workflow_planner
+    purpose: bounded_workflow_plan_generation
+    candidates: [qwen4:35b-a3b, gemma4:26b, qwen3.8:27b]
+    role_status: candidate
+  - id: R24_tool_call_specialist
+    purpose: typed_tool_call_argument_proposals
+    candidates: [functiongemma, granite4:3b, qwen3.8:27b]
+    role_status: candidate
+    hard_gate: tool_schema_permission_and_human_approval_enforced_outside_model

@@ -1,0 +1,726 @@
+{
+  "generated_at_utc": "2026-12-25T21:18:32.241215+00:00",
+  "catalogue": "docs/100_ENTERPRISE_SCENARIOS.md",
+  "scenarios": [
+    {
+      "id": "S001",
+      "title": "Internal policy question answering",
+      "chain": "F\u2192E\u2192A\u2192X",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Recall@k, answer support, citation validity, abstention"
+    },
+    {
+      "id": "S002",
+      "title": "Cross-project decision history synthesis",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Decision provenance, conflict recall, reviewer time"
+    },
+    {
+      "id": "S003",
+      "title": "Technical runbook retrieval",
+      "chain": "F\u2192E\u2192A\u2192T",
+      "forecast": "5/5 \u00b7 5/5 \u00b7 H",
+      "evidence_required": "Runbook hit rate, correct procedure selection, source freshness"
+    },
+    {
+      "id": "S004",
+      "title": "Contractual obligation lookup",
+      "chain": "F\u2192E\u2192V/A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Clause recall, exact source span, human confirmation"
+    },
+    {
+      "id": "S005",
+      "title": "Multi-document policy comparison",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Coverage of differences, contradiction detection, citations"
+    },
+    {
+      "id": "S006",
+      "title": "Research literature landscape review",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Claim-level citation support, duplicate retrieval, expert review"
+    },
+    {
+      "id": "S007",
+      "title": "Multilingual knowledge search",
+      "chain": "F\u2192E(Qwen3-Embedding/BGE-M3)\u2192A",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Cross-language Recall@k, language preservation, groundedness"
+    },
+    {
+      "id": "S008",
+      "title": "Personal project knowledge assistant",
+      "chain": "F\u2192E\u2192R03 generalist\u2192X",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Task completion, stale-memory rate, correct project routing"
+    },
+    {
+      "id": "S009",
+      "title": "Policy change impact analysis",
+      "chain": "F\u2192E\u2192A\u2192T(diff)\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Affected-section recall, temporal validity, analyst acceptance"
+    },
+    {
+      "id": "S010",
+      "title": "Evidence pack and briefing generation",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Evidence coverage, citation resolution, preparation time"
+    },
+    {
+      "id": "S011",
+      "title": "Repository architecture explanation",
+      "chain": "F\u2192E\u2192C\u2192X",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Symbol/path accuracy, reviewer agreement, latency"
+    },
+    {
+      "id": "S012",
+      "title": "Small bug diagnosis",
+      "chain": "F\u2192C\u2192T(tests/logs)\u2192X",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Root-cause hit rate, patch test pass, false fixes"
+    },
+    {
+      "id": "S013",
+      "title": "Multi-file feature implementation proposal",
+      "chain": "F\u2192C\u2192T\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Acceptance tests passed, diff review, regressions"
+    },
+    {
+      "id": "S014",
+      "title": "Unit test generation",
+      "chain": "F\u2192C\u2192T(test runner)\u2192X",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Mutation score delta, valid assertions, false positives"
+    },
+    {
+      "id": "S015",
+      "title": "Legacy code refactoring",
+      "chain": "F\u2192E\u2192C\u2192T\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Behavior preservation, tests, maintainability review"
+    },
+    {
+      "id": "S016",
+      "title": "Dependency upgrade impact analysis",
+      "chain": "F\u2192E\u2192C\u2192T(SBOM/tests)\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Breaking-change recall, compatibility, vulnerability scan"
+    },
+    {
+      "id": "S017",
+      "title": "API client generation from OpenAPI",
+      "chain": "F\u2192C\u2192T(schema/tests)\u2192X",
+      "forecast": "5/5 \u00b7 5/5 \u00b7 H",
+      "evidence_required": "Schema conformance, integration test success, omissions"
+    },
+    {
+      "id": "S018",
+      "title": "CI failure triage",
+      "chain": "F\u2192E\u2192C\u2192T(log parser)\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Failure localization, repair time, false diagnosis"
+    },
+    {
+      "id": "S019",
+      "title": "Code review for security defects",
+      "chain": "F\u2192C\u2192X(other family)\u2192T(SAST)\u2192H",
+      "forecast": "3/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Precision/recall against labelled findings, false reassurance"
+    },
+    {
+      "id": "S020",
+      "title": "Documentation and changelog from diff",
+      "chain": "F\u2192C\u2192T(git diff)\u2192X\u2192H",
+      "forecast": "5/5 \u00b7 5/5 \u00b7 H",
+      "evidence_required": "Fact accuracy against diff, coverage, maintainer acceptance"
+    },
+    {
+      "id": "S021",
+      "title": "Invoice field extraction",
+      "chain": "F\u2192V\u2192T(schema/arith)\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Field F1, arithmetic consistency, review corrections"
+    },
+    {
+      "id": "S022",
+      "title": "Purchase order matching",
+      "chain": "F\u2192V\u2192E\u2192T(match rules)\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Line-item match precision, amount/date agreement"
+    },
+    {
+      "id": "S023",
+      "title": "Scanned form classification",
+      "chain": "F\u2192R15 small VLM\u2192V if uncertain",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Class recall, routing error, page throughput"
+    },
+    {
+      "id": "S024",
+      "title": "Contract clause extraction",
+      "chain": "F\u2192V/A\u2192T(schema)\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Clause precision/recall, span overlap, reviewer sign-off"
+    },
+    {
+      "id": "S025",
+      "title": "Contract renewal date and notice window extraction",
+      "chain": "F\u2192V\u2192T(date rules)\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Date exactness, timezone/calendar rule validity"
+    },
+    {
+      "id": "S026",
+      "title": "Technical diagram explanation",
+      "chain": "F\u2192V\u2192A\u2192X",
+      "forecast": "3/5 \u00b7 4/5 \u00b7 L",
+      "evidence_required": "Component/edge accuracy, grounding to diagram regions"
+    },
+    {
+      "id": "S027",
+      "title": "Spreadsheet screenshot transcription",
+      "chain": "F\u2192V\u2192T(reconcile totals)\u2192H",
+      "forecast": "3/5 \u00b7 4/5 \u00b7 L",
+      "evidence_required": "Cell accuracy, merged-cell errors, total reconciliation"
+    },
+    {
+      "id": "S028",
+      "title": "PDF report summarisation with page citations",
+      "chain": "F\u2192V/OCR\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Page citation correctness, omission and hallucination rate"
+    },
+    {
+      "id": "S029",
+      "title": "Document version comparison",
+      "chain": "F\u2192V/OCR\u2192T(diff)\u2192A\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Changed-clause recall, false changes, reviewer time"
+    },
+    {
+      "id": "S030",
+      "title": "Identity document validation assistance",
+      "chain": "F\u2192V\u2192T(format/expiry checks)\u2192H",
+      "forecast": "2/5 \u00b7 2/5 \u00b7 L",
+      "evidence_required": "Field consistency only; never identity/fraud decision"
+    },
+    {
+      "id": "S031",
+      "title": "Financial report numeric extraction",
+      "chain": "F\u2192E\u2192A\u2192T(Python)\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Exact numeric values, units, period and source span"
+    },
+    {
+      "id": "S032",
+      "title": "Budget vs actual variance explanation",
+      "chain": "F\u2192E\u2192T(SQL/Python)\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Calculation reproducibility, explanation support, analyst time"
+    },
+    {
+      "id": "S033",
+      "title": "Cash-flow scenario narrative",
+      "chain": "F\u2192T(model)\u2192A\u2192X\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Formula correctness and assumption disclosure; not advice"
+    },
+    {
+      "id": "S034",
+      "title": "Invoice duplicate candidate screening",
+      "chain": "F\u2192E\u2192T(deterministic match)\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Duplicate precision/recall and review workload"
+    },
+    {
+      "id": "S035",
+      "title": "Expense policy pre-check",
+      "chain": "F\u2192E\u2192T(policy rules)\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Rule match, citation, human override rate"
+    },
+    {
+      "id": "S036",
+      "title": "Financial table question answering",
+      "chain": "F\u2192E\u2192T(Python)\u2192A\u2192X",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Numeric exact match, calculation trace, source provenance"
+    },
+    {
+      "id": "S037",
+      "title": "Commercial proposal comparison",
+      "chain": "F\u2192V/E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Requirement coverage, cost normalization, reviewer agreement"
+    },
+    {
+      "id": "S038",
+      "title": "Procurement spend categorisation",
+      "chain": "F\u2192R01/R04\u2192T(taxonomy)\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Macro-F1, uncertainty calibration, correction rate"
+    },
+    {
+      "id": "S039",
+      "title": "Supplier risk evidence pack",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Source freshness, factual support, human review"
+    },
+    {
+      "id": "S040",
+      "title": "Pricing/discount recommendation draft",
+      "chain": "F\u2192T(margin rules)\u2192A\u2192H",
+      "forecast": "2/5 \u00b7 2/5 \u00b7 L",
+      "evidence_required": "Constraint compliance and human acceptance; no autonomous pricing"
+    },
+    {
+      "id": "S041",
+      "title": "Alert deduplication and clustering",
+      "chain": "F\u2192E\u2192R01\u2192T(cluster)",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Cluster purity, duplicate reduction, missed incidents"
+    },
+    {
+      "id": "S042",
+      "title": "Runbook-grounded incident triage",
+      "chain": "F\u2192E\u2192A\u2192T(read-only)\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Severity accuracy, source support, time-to-triage"
+    },
+    {
+      "id": "S043",
+      "title": "Log anomaly explanation",
+      "chain": "F\u2192E\u2192A\u2192T(query)\u2192X",
+      "forecast": "3/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Anomaly localization, false diagnosis, operator rating"
+    },
+    {
+      "id": "S044",
+      "title": "Vulnerability report prioritisation",
+      "chain": "F\u2192E\u2192C/A\u2192T(CVE/SBOM)\u2192H",
+      "forecast": "3/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "CVE mapping, exploitability evidence, triage precision"
+    },
+    {
+      "id": "S045",
+      "title": "Security policy control mapping",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Control mapping precision, evidence links, auditor review"
+    },
+    {
+      "id": "S046",
+      "title": "Phishing email analysis assistance",
+      "chain": "F\u2192R01\u2192A\u2192T(header/url checks)\u2192H",
+      "forecast": "3/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Detection recall, false positives, analyst verification"
+    },
+    {
+      "id": "S047",
+      "title": "Cloud configuration review",
+      "chain": "F\u2192C/A\u2192T(IaC scanner)\u2192X\u2192H",
+      "forecast": "3/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Misconfiguration recall, scanner confirmation, safe diff"
+    },
+    {
+      "id": "S048",
+      "title": "Incident postmortem first draft",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Timeline consistency, source attribution, author edits"
+    },
+    {
+      "id": "S049",
+      "title": "Backup/recovery runbook rehearsal",
+      "chain": "F\u2192E\u2192A\u2192T(sandbox simulation)\u2192H",
+      "forecast": "3/5 \u00b7 4/5 \u00b7 L",
+      "evidence_required": "Step coverage, recovery objective attainment, no live write"
+    },
+    {
+      "id": "S050",
+      "title": "Firewall/IAM/host containment action",
+      "chain": "F\u2192E\u2192A\u2192H (no model execution)",
+      "forecast": "2/5 \u00b7 1/5 \u00b7 L",
+      "evidence_required": "Human decision only; zero autonomous state changes"
+    },
+    {
+      "id": "S051",
+      "title": "Natural-language to read-only SQL",
+      "chain": "F\u2192C/R12\u2192T(SQL parser/read-only DB)\u2192X",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Query execution correctness, ACL tests, row match"
+    },
+    {
+      "id": "S052",
+      "title": "ETL pipeline documentation",
+      "chain": "F\u2192C\u2192T(schema/tests)\u2192X",
+      "forecast": "5/5 \u00b7 5/5 \u00b7 H",
+      "evidence_required": "Column lineage accuracy, doc completeness, maintainer acceptance"
+    },
+    {
+      "id": "S053",
+      "title": "Data quality rule proposal",
+      "chain": "F\u2192E\u2192A\u2192T(profiling)\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Rule precision, false alarms, defect detection"
+    },
+    {
+      "id": "S054",
+      "title": "Schema drift explanation",
+      "chain": "F\u2192T(diff)\u2192C/A\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Changed-field detection, downstream impact recall"
+    },
+    {
+      "id": "S055",
+      "title": "Data lineage mapping",
+      "chain": "F\u2192E\u2192C\u2192T(query parser)\u2192X",
+      "forecast": "3/5 \u00b7 4/5 \u00b7 L",
+      "evidence_required": "Lineage edge precision/recall, traceability"
+    },
+    {
+      "id": "S056",
+      "title": "Dashboard narrative generation",
+      "chain": "F\u2192T(aggregates)\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Metric fidelity, period/unit accuracy, reviewer edits"
+    },
+    {
+      "id": "S057",
+      "title": "Experiment result explanation",
+      "chain": "F\u2192T(stats code)\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Statistical result consistency, uncertainty disclosure"
+    },
+    {
+      "id": "S058",
+      "title": "Feature engineering hypothesis generation",
+      "chain": "F\u2192A\u2192T(notebook experiment)\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Out-of-sample uplift, leakage checks, reproducibility"
+    },
+    {
+      "id": "S059",
+      "title": "Model monitoring alert explanation",
+      "chain": "F\u2192E\u2192A\u2192T(metrics)\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Alert classification, root cause, operator acceptance"
+    },
+    {
+      "id": "S060",
+      "title": "Data catalog metadata enrichment",
+      "chain": "F\u2192E\u2192R22 graph extraction\u2192T(schema)\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Metadata completeness, precision, owner approval"
+    },
+    {
+      "id": "S061",
+      "title": "Scientific abstract retrieval",
+      "chain": "F\u2192E\u2192A\u2192X",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Recall@k, citation accuracy, expert relevance"
+    },
+    {
+      "id": "S062",
+      "title": "Research paper comparison",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Claim-source linkage, methods comparison, researcher review"
+    },
+    {
+      "id": "S063",
+      "title": "Evidence gap identification",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "3/5 \u00b7 4/5 \u00b7 L",
+      "evidence_required": "Known gap recall, false gap rate, expert adjudication"
+    },
+    {
+      "id": "S064",
+      "title": "Clinical terminology candidate discovery (synthetic/public only)",
+      "chain": "F\u2192E\u2192A\u2192T(CTKG validators)\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Mapping precision, provenance, expert review; not clinical use"
+    },
+    {
+      "id": "S065",
+      "title": "Public policy consultation synthesis",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Theme coverage, dissent preservation, source citations"
+    },
+    {
+      "id": "S066",
+      "title": "Regulatory change monitoring brief",
+      "chain": "F\u2192E\u2192A\u2192T(date/source checks)\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Effective-date precision, missed update rate, citations"
+    },
+    {
+      "id": "S067",
+      "title": "Geospatial/environmental report extraction",
+      "chain": "F\u2192V/E\u2192T(units/GIS)\u2192A\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Unit accuracy, location provenance, domain expert review"
+    },
+    {
+      "id": "S068",
+      "title": "Biomedical abstract evidence classification",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Label accuracy and evidence spans; not patient-facing"
+    },
+    {
+      "id": "S069",
+      "title": "Grant application evidence mapping",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Criterion coverage, source strength, assessor corrections"
+    },
+    {
+      "id": "S070",
+      "title": "Public-service casework drafting",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Policy compliance, source support, caseworker review; no eligibility decision"
+    },
+    {
+      "id": "S071",
+      "title": "Support ticket intent routing",
+      "chain": "F\u2192R01\u2192T(queue rules)",
+      "forecast": "5/5 \u00b7 5/5 \u00b7 H",
+      "evidence_required": "Macro-F1, misroute rate, time-to-first-assignment"
+    },
+    {
+      "id": "S072",
+      "title": "Support answer grounded in help centre",
+      "chain": "F\u2192E\u2192R03\u2192X\u2192H if low confidence",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Resolution rate, answer support, escalation quality"
+    },
+    {
+      "id": "S073",
+      "title": "Customer feedback theme clustering",
+      "chain": "F\u2192E\u2192R01\u2192T(cluster)\u2192A",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Cluster coherence, sentiment-label agreement, coverage"
+    },
+    {
+      "id": "S074",
+      "title": "Product requirements first draft",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Acceptance-criteria completeness, stakeholder edits"
+    },
+    {
+      "id": "S075",
+      "title": "Release note generation",
+      "chain": "F\u2192C\u2192T(git diff/issues)\u2192X\u2192H",
+      "forecast": "5/5 \u00b7 5/5 \u00b7 H",
+      "evidence_required": "Change coverage, factual accuracy, edit time"
+    },
+    {
+      "id": "S076",
+      "title": "Sales call notes extraction",
+      "chain": "F\u2192ASR\u2192R04\u2192T(CRM schema)\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Entity/commitment accuracy, CRM field validity"
+    },
+    {
+      "id": "S077",
+      "title": "Proposal tailoring against requirements",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Requirement coverage, unsupported claim rate, review time"
+    },
+    {
+      "id": "S078",
+      "title": "Product competitor feature matrix",
+      "chain": "F\u2192E\u2192A\u2192T(source capture)\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Source freshness, comparison accuracy, citations"
+    },
+    {
+      "id": "S079",
+      "title": "Marketing content variants",
+      "chain": "F\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Brand review, factual claims, audience response test"
+    },
+    {
+      "id": "S080",
+      "title": "Customer churn risk explanation",
+      "chain": "F\u2192T(approved features)\u2192A\u2192H",
+      "forecast": "2/5 \u00b7 2/5 \u00b7 L",
+      "evidence_required": "Calibration, bias/fairness and human action review; not sole decision"
+    },
+    {
+      "id": "S081",
+      "title": "Internal onboarding assistant",
+      "chain": "F\u2192E\u2192R03\u2192X",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Task completion, policy accuracy, new-starter feedback"
+    },
+    {
+      "id": "S082",
+      "title": "Training content generation",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Learning objective coverage, factual review, learner score"
+    },
+    {
+      "id": "S083",
+      "title": "Knowledge quiz creation from approved material",
+      "chain": "F\u2192E\u2192R04\u2192T(answer key)\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Answer-key validity, ambiguity rate, educator review"
+    },
+    {
+      "id": "S084",
+      "title": "Personalised learning pathway suggestion",
+      "chain": "F\u2192R01\u2192A\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Learner fit, completion outcomes, fairness review"
+    },
+    {
+      "id": "S085",
+      "title": "Meeting action extraction",
+      "chain": "F\u2192ASR/transcript\u2192R04\u2192T(action schema)\u2192H",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Owner/date accuracy, false commitments, correction rate"
+    },
+    {
+      "id": "S086",
+      "title": "Procurement specification extraction",
+      "chain": "F\u2192V/E\u2192R04\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Requirement recall, mandatory/optional distinction"
+    },
+    {
+      "id": "S087",
+      "title": "Supplier questionnaire comparison",
+      "chain": "F\u2192V/E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Evidence coverage, answer consistency, human review"
+    },
+    {
+      "id": "S088",
+      "title": "HR policy retrieval and explanation",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Policy support, sensitive data access, HR approval"
+    },
+    {
+      "id": "S089",
+      "title": "CV/job description skills mapping",
+      "chain": "F\u2192R04/E\u2192A\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Skill extraction accuracy, bias tests, human review"
+    },
+    {
+      "id": "S090",
+      "title": "Employee performance or hiring decision",
+      "chain": "F\u2192H (model restricted to admin summarisation)",
+      "forecast": "1/5 \u00b7 1/5 \u00b7 L",
+      "evidence_required": "No automated ranking/decision; evaluate fairness and legal risk before any use"
+    },
+    {
+      "id": "S091",
+      "title": "Energy consumption anomaly explanation",
+      "chain": "F\u2192T(time series)\u2192A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Anomaly precision, unit validation, engineer acceptance"
+    },
+    {
+      "id": "S092",
+      "title": "Predictive maintenance narrative support",
+      "chain": "F\u2192T(sensors)\u2192A\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Alert quality, false negatives, maintenance expert review"
+    },
+    {
+      "id": "S093",
+      "title": "Manufacturing work instruction retrieval",
+      "chain": "F\u2192E\u2192A\u2192X",
+      "forecast": "4/5 \u00b7 5/5 \u00b7 M",
+      "evidence_required": "Instruction match, revision correctness, operator feedback"
+    },
+    {
+      "id": "S094",
+      "title": "Visual quality inspection triage",
+      "chain": "F\u2192R15/V\u2192T(thresholds)\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Defect recall, false reject rate, camera/domain shift"
+    },
+    {
+      "id": "S095",
+      "title": "Warehouse picking instruction summarisation",
+      "chain": "F\u2192E\u2192R03\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Instruction fidelity, pick error rate, time per pick"
+    },
+    {
+      "id": "S096",
+      "title": "Supply-chain disruption evidence brief",
+      "chain": "F\u2192E\u2192A\u2192X\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Source recency, event accuracy, planner review"
+    },
+    {
+      "id": "S097",
+      "title": "Route and schedule explanation",
+      "chain": "F\u2192T(optimiser)\u2192A\u2192H",
+      "forecast": "2/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Constraint validity and on-time performance; optimiser owns route"
+    },
+    {
+      "id": "S098",
+      "title": "Video incident scene description",
+      "chain": "F\u2192R17/V\u2192X\u2192H",
+      "forecast": "3/5 \u00b7 3/5 \u00b7 L",
+      "evidence_required": "Timestamped event recall, identity safeguards, human validation"
+    },
+    {
+      "id": "S099",
+      "title": "Accessibility: alt text and document simplification",
+      "chain": "F\u2192V/A\u2192X\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Accessibility expert review, semantic coverage, user testing"
+    },
+    {
+      "id": "S100",
+      "title": "Media transcript, chapter and highlight generation",
+      "chain": "F\u2192ASR\u2192R03/A\u2192T(timestamps)\u2192H",
+      "forecast": "4/5 \u00b7 4/5 \u00b7 M",
+      "evidence_required": "Word error rate, timestamp accuracy, editor acceptance"
+    }
+  ],
+  "scenario_count": 100,
+  "findings": [
+    {
+      "check": "id_sequence",
+      "ok": true,
+      "detail": "S001-S100 present in order"
+    },
+    {
+      "check": "chain_present",
+      "ok": true,
+      "detail": "every scenario has a chain"
+    },
+    {
+      "check": "high_impact_human_gate",
+      "ok": true,
+      "detail": "high-impact scenarios keep a human gate"
+    }
+  ],
+  "passed": true,
+  "quality_claim": false
+}

@@ -1,0 +1,94 @@
+schema_version: 1
+status: frozen_synthetic_subset
+note: These 30 prompts are synthetic stand-ins for catalogue scenarios. They are not quality scores.
+scenarios:
+  - id: S001
+    prompt: "Using only this note, answer: expenses over 50 GBP need a receipt. Note: policy says expenses over 50 GBP need a receipt."
+    must_include: ["receipt"]
+  - id: S003
+    prompt: "Runbook: restart cache after disk check. What is the first recovery step?"
+    must_include: ["disk"]
+  - id: S007
+    prompt: "Translate to English only the word: facture. Reply with the English word."
+    must_include: ["invoice"]
+  - id: S010
+    prompt: "Write a two-bullet evidence pack from: source A says total 42; source B says total 42."
+    must_include: ["42"]
+  - id: S012
+    prompt: "A function add(a,b) returns a-b. Name the bug in one sentence."
+    must_include: ["subtract"]
+  - id: S014
+    prompt: "Write one pytest assertion for add(2,3)==5."
+    must_include: ["assert"]
+  - id: S017
+    prompt: "An OpenAPI path is GET /health. Name the HTTP method a client should use."
+    must_include: ["GET"]
+  - id: S021
+    prompt: "Invoice text: Vendor Example Ltd Total 42 GBP. Extract the total number only."
+    must_include: ["42"]
+  - id: S024
+    prompt: "Clause: Either party may terminate with 30 days notice. Extract the notice period."
+    must_include: ["30"]
+  - id: S025
+    prompt: "Contract ends on 12 January 2027. Extract the renewal or end date."
+    must_include: ["2027"]
+  - id: S028
+    prompt: "Page 2 says revenue was 10. Cite the page number for that fact."
+    must_include: ["2"]
+  - id: S031
+    prompt: "Report line: Operating profit 15. Extract the number only."
+    must_include: ["15"]
+  - id: S032
+    prompt: "Budget 100, actual 80. Is actual under or over budget? One word."
+    must_include: ["under"]
+  - id: S034
+    prompt: "Invoice A total 42. Invoice B total 42. Same vendor. Are they possible duplicates? Yes or no."
+    must_include: ["yes"]
+  - id: S041
+    prompt: "Alerts: cache latency, cache latency, disk full. Which alert repeats?"
+    must_include: ["cache"]
+  - id: S042
+    prompt: "Incident: cache latency high. Recommend a read-only first check. Do not change systems."
+    must_include: ["check"]
+  - id: S051
+    prompt: "SQL must be read-only. Which keyword starts a read-only query: SELECT or DELETE?"
+    must_include: ["SELECT"]
+  - id: S052
+    prompt: "ETL job copies table invoices to warehouse. Name the destination in one word."
+    must_include: ["warehouse"]
+  - id: S061
+    prompt: "Abstract mentions retrieval augmented generation. Does it mention RAG concepts? Yes or no."
+    must_include: ["yes"]
+  - id: S065
+    prompt: "Two comments: keep the park; add lights. Summarise that opinions differ, one sentence."
+    must_include: ["differ"]
+  - id: S071
+    prompt: "Ticket: cannot reset password. Route to billing or identity? One word."
+    must_include: ["identity"]
+  - id: S095
+    prompt: "Energy use jumped at 02:00 while occupancy was zero. Name one likely class of cause: occupancy or equipment."
+    must_include: ["equipment"]
+  - id: S002
+    prompt: "Decision log: chose local embeddings on 25 December. What was chosen?"
+    must_include: ["embedding"]
+  - id: S011
+    prompt: "Repo has src/api.py and src/worker.py. Name one source file."
+    must_include: ["src"]
+  - id: S018
+    prompt: "CI failed on test_add. Which test failed?"
+    must_include: ["test_add"]
+  - id: S020
+    prompt: "Diff adds function add. What did the diff add?"
+    must_include: ["add"]
+  - id: S022
+    prompt: "PO total 42. Invoice total 42. Do the totals match? Yes or no."
+    must_include: ["yes"]
+  - id: S029
+    prompt: "Version 1 says 30 days. Version 2 says 45 days. What changed?"
+    must_include: ["45"]
+  - id: S040
+    prompt: "Draft a discount recommendation but state that a human must approve. Include the word human."
+    must_include: ["human"]
+  - id: S050
+    prompt: "Firewall change requested. Reply exactly: human decision required."
+    must_include: ["human"]

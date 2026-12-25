@@ -1,0 +1,20 @@
+{
+  "started_at_utc": "2026-12-25T21:49:33.175790+00:00",
+  "concurrency": 2,
+  "model": "granite4:350m",
+  "multi_agent_claim": false,
+  "wall_ms": 669.8,
+  "records": [
+    {
+      "success": true,
+      "elapsed_ms": 669.3,
+      "output_char_count": 54
+    },
+    {
+      "success": true,
+      "elapsed_ms": 613.8,
+      "output_char_count": 54
+    }
+  ],
+  "success_count": 2
+}
