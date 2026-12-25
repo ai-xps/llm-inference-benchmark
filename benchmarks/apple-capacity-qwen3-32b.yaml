@@ -1,6 +1,5 @@
-# Capacity ladder: Qwen3-32B on Apple Silicon.
-# Prepare the pinned model and MLX artefacts explicitly before running.
-experiment_id: apple-capacity-qwen3-32b
+# Qwen3-32B MLX affine 4-bit capacity run. Prepare weights explicitly first.
+experiment_id: apple-capacity-qwen3-32b-4bit
 backend: mlx
 warmup_count: 2
 measurement_count: 10
@@ -12,14 +11,6 @@ enable_thinking: false
 output_dir: results
 request_timeout_s: 900
 models:
-  - model_id: Qwen/Qwen3-32B
-    revision: "9216db5781bf21249d130ec9da846c4624c16137"
-    local_path: models/Qwen3-32B-mlx-bf16
-    tokenizer_id: Qwen/Qwen3-32B
-    quant_method: none
-    quant_bits: 16
-    quant_group_size: null
-    compute_dtype: bfloat16
   - model_id: Qwen/Qwen3-32B
     revision: "9216db5781bf21249d130ec9da846c4624c16137"
     local_path: models/Qwen3-32B-mlx-4bit
