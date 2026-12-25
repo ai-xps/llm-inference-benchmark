@@ -154,3 +154,18 @@ The M5 Max workstream now includes the enterprise local AI architecture, five ca
 - [Domain Workload Catalogue](docs/DOMAIN_WORKLOAD_CATALOGUE.md)
 
 The five models are research candidates, not verified winners. The current inference runner remains single-request; model serving, residency and multi-agent orchestration require separate implementations and measurements.
+
+
+## LM Studio and Ollama model constellation
+
+The five original anchor profiles now expand into a 24-role candidate constellation and 100 enterprise scenarios. The public catalogues are discovery sources; the script reads the actual local inventory.
+
+- [LM Studio + Ollama model catalogue and role constellation](docs/LOCAL_MODEL_CATALOGUE_AND_CONSTELLATION.md)
+- [100 enterprise scenarios and evaluation contracts](docs/100_ENTERPRISE_SCENARIOS.md)
+- [96-hour test campaign](docs/96_HOUR_MODEL_CONSTELLATION_TEST_CAMPAIGN.md)
+- [Read-only local runtime inventory script](scripts/discover_local_model_runtimes.py)
+- [Cursor master prompt — full expanded instructions](prompts/CURSOR_MASTER_PROMPT_M5_MAX_ENTERPRISE_LOCAL_AI.md)
+
+Inventory command: `python scripts/discover_local_model_runtimes.py --output-dir artifacts/local-model-inventory`
+
+The scenario fit scores are hypotheses, not results. No models are downloaded or loaded by the inventory utility.
