@@ -141,3 +141,16 @@ Read [reports/verification_report.md](reports/verification_report.md) for the co
 ## Licence
 
 Repository code: MIT. Model weights keep their own licences, recorded in [configs/models.yaml](configs/models.yaml). Weights are not committed.
+
+
+## Enterprise local AI systems programme
+
+The M5 Max workstream now includes the enterprise local AI architecture, five candidate model profiles, workload orchestration patterns, security/economics controls and the cross-portfolio Cursor implementation brief.
+
+- [M5 Max Enterprise Local AI Systems Playbook](docs/M5_MAX_ENTERPRISE_LOCAL_AI_PLAYBOOK.md)
+- [Five-profile model manifest (design-only)](research/local_ai_model_profiles.yaml)
+- [Cursor Master Prompt — M5 Max Enterprise Local AI Systems](prompts/CURSOR_MASTER_PROMPT_M5_MAX_ENTERPRISE_LOCAL_AI.md)
+- [M5 Max High-Memory Research Programme](docs/M5_MAX_RESEARCH_PROGRAMME.md)
+- [Domain Workload Catalogue](docs/DOMAIN_WORKLOAD_CATALOGUE.md)
+
+The five models are research candidates, not verified winners. The current inference runner remains single-request; model serving, residency and multi-agent orchestration require separate implementations and measurements.
