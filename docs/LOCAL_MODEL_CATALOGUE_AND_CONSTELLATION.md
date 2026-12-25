@@ -224,7 +224,7 @@ Routing should support:
 
 ## 7. Model/runtime discovery — never assume the user's inventory
 
-The Mac's actual installed models are unknown until the local discovery script is run. The script introduced in this repository is read-only: it checks loopback-only LM Studio/Ollama APIs and CLI inventory, records model metadata/digests/quantisation/size/context/loaded state, and creates a registry snapshot. It does not download, load, unload, invoke inference, or transmit model data.
+The Mac's actual installed models were unknown until the local discovery script ran on 25 December 2026. The Day 1 snapshot is recorded in [DAY1_LOCAL_INVENTORY_AND_SHORTLIST.md](DAY1_LOCAL_INVENTORY_AND_SHORTLIST.md). Public catalogue listings remain distinct from that installed inventory. The script introduced in this repository is read-only: it checks loopback-only LM Studio/Ollama APIs and CLI inventory, records model metadata/digests/quantisation/size/context/loaded state, and creates a registry snapshot. It does not download, load, unload, invoke inference, or transmit model data.
 
 Run:
 

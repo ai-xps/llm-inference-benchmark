@@ -51,6 +51,7 @@ class RuntimeInventoryTests(unittest.TestCase):
         self.assertEqual(models[0]["id"], "publisher/model")
         self.assertEqual(models[0]["quantization"], "Q4_K_M")
         self.assertEqual(models[0]["size_bytes"], 1234)
+        self.assertIsNone(models[0]["format"])
 
     def test_role_hypotheses_are_not_empty_for_coder(self):
         roles = classify_role_hypotheses({"id": "devstral-small-2:24b"})

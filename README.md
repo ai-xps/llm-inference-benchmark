@@ -169,4 +169,6 @@ The five original anchor profiles now expand into a 24-role candidate constellat
 
 Inventory command: `python scripts/discover_local_model_runtimes.py --output-dir artifacts/local-model-inventory`
 
-The scenario fit scores are hypotheses, not results. No models are downloaded or loaded by the inventory utility.
+Day 1 local evidence: [docs/DAY1_LOCAL_INVENTORY_AND_SHORTLIST.md](docs/DAY1_LOCAL_INVENTORY_AND_SHORTLIST.md)
+
+The scenario fit scores are hypotheses, not results. The inventory utility does not download or load models. Day 1 later ran a separate small-model compatibility smoke of already installed artefacts.

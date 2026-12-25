@@ -47,3 +47,7 @@ Still not executed:
 - `benchmarks/cuda_context_length.yaml` — 30 measured runs
 
 The existing ten-run Apple JSONL remains historical. Cross-platform completion is still unclaimed.
+
+## Local constellation Day 1 — 25 December 2026
+
+LM Studio and Ollama inventory ran on the M5 Max. 12 LM Studio records and 11 Ollama records were installed; none were loaded at inventory time. A bounded smoke of four already installed small models succeeded after one LM Studio retry. No model was downloaded. No constellation role is approved. Details: [DAY1_LOCAL_INVENTORY_AND_SHORTLIST.md](DAY1_LOCAL_INVENTORY_AND_SHORTLIST.md).
