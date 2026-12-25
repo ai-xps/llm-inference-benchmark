@@ -14,7 +14,7 @@ import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -273,12 +273,19 @@ def render_markdown(report: dict[str, Any]) -> str:
                 identifier = str(model.get("id") or "unknown").replace("|", "\\|")
                 lines.append(f"| {identifier} | {model_type} | {quant} | {size_gib} | {state} | {roles} |")
         else:
-            lines.append("No model records returned by the local API. Check whether the service is installed/running and whether its CLI is available.")
+            lines.append(
+                "No model records returned by the local API. Check whether the service "
+                "is installed/running and whether its CLI is available."
+            )
         lines.append("")
     lines += [
         "## Interpretation",
         "",
-        "Role hypotheses are name/metadata heuristics only. Promote a model to an approved role only after checking its exact model card, licence, modality, runtime, prompt format, memory profile, tool behaviour and task evaluation.",
+        (
+            "Role hypotheses are name/metadata heuristics only. Promote a model to an "
+            "approved role only after checking its exact model card, licence, modality, "
+            "runtime, prompt format, memory profile, tool behaviour and task evaluation."
+        ),
         "",
     ]
     return "\n".join(lines)
@@ -296,7 +303,7 @@ def main() -> int:
 
     report = {
         "schema_version": 1,
-        "discovered_at_utc": datetime.now(timezone.utc).isoformat(),
+        "discovered_at_utc": datetime.now(UTC).isoformat(),
         "host": "local_loopback_only",
         "policy": {
             "read_only": True,
