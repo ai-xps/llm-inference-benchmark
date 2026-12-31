@@ -1,0 +1,44 @@
+# 8 GB host variant of benchmarks/cuda_quantisation.yaml.
+#
+# The frozen three-arm matrix (BF16 + INT8 + NF4) cannot complete on an
+# 8 GB card: the BF16 arm needs ~14.4 GiB at load (measured OOM on an
+# RTX 5060 Laptop GPU, 8 GB, 2026-12-31) and the runner aborts the whole
+# experiment on a model-load failure. This variant keeps the INT8 and NF4
+# arms byte-identical to the frozen file (same pinned revision, prompt,
+# seed, warmup and 30 measured runs) and records BF16 as an out-of-memory
+# blocker instead of inventing numbers. Do not compare this experiment to
+# three-arm runs without stating that the BF16 arm is absent.
+experiment_id: quantisation-cuda-8gb
+backend: transformers
+warmup_count: 2
+measurement_count: 30
+concurrency: 1
+temperature: 0.0
+seed: 0
+max_tokens: 128
+enable_thinking: false
+output_dir: results
+request_timeout_s: 300
+models:
+  - model_id: Qwen/Qwen3-8B
+    revision: "b968826d9c46dd6066d109eabc6255188de91218"
+    local_path: models/Qwen3-8B
+    tokenizer_id: Qwen/Qwen3-8B
+    quant_method: bitsandbytes
+    quant_bits: 8
+    quant_group_size: null
+    llm_int8_threshold: 6.0
+    compute_dtype: bfloat16
+  - model_id: Qwen/Qwen3-8B
+    revision: "b968826d9c46dd6066d109eabc6255188de91218"
+    local_path: models/Qwen3-8B
+    tokenizer_id: Qwen/Qwen3-8B
+    quant_method: bitsandbytes
+    quant_bits: 4
+    quant_group_size: null
+    quant_type: nf4
+    double_quant: true
+    compute_dtype: bfloat16
+prompts:
+  - prompt_id: ctx-2048
+    target_input_tokens: 2048

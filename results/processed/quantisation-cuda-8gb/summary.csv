@@ -1,0 +1,3 @@
+experiment_id,backend,model_id,quant_bits,prompt_id,requested_input_tokens,successful_measured_runs,ttft_ms_median,decode_tps_client_median,e2e_latency_ms_median,backend_memory_peak_bytes_median
+quantisation-cuda-8gb,transformers,Qwen/Qwen3-8B,4,ctx-2048,2048,30,2788.9667,12.235652377462255,8659.8748,7841686528.0
+quantisation-cuda-8gb,transformers,Qwen/Qwen3-8B,8,ctx-2048,2048,30,165375.54735,0.3448454396622803,365695.85825000005,11197217792.0

@@ -29,7 +29,7 @@ Full objectives, non-goals, and acceptance criteria: [docs/PROJECT.md](docs/PROJ
 
 ## Current evidence
 
-Recorded 22–25 December 2026 from real local MLX runs on an Apple M5 Max. Historical 10-run Apple JSONL is preserved. Details: [docs/RESULTS.md](docs/RESULTS.md) and [reports/verification_report.md](reports/verification_report.md).
+Recorded 22–25 December 2026 from real local MLX runs on an Apple M5 Max, and 31 December 2026 from real local CUDA runs on an NVIDIA RTX 5060 Laptop GPU (8 GB, Windows 11). Historical 10-run Apple JSONL is preserved. Details: [docs/RESULTS.md](docs/RESULTS.md) and [reports/verification_report.md](reports/verification_report.md).
 
 | Track | Result | What it does not mean |
 | --- | --- | --- |
@@ -40,6 +40,8 @@ Recorded 22–25 December 2026 from real local MLX runs on an Apple M5 Max. Hist
 | Apple quantisation completion, 30 measured runs | 96/96 records succeeded on 25 December 2026 | Not a CUDA result |
 | Apple context-length completion, 30 measured runs | 96/96 records succeeded on 25 December 2026 | Not a production latency SLO |
 | NVIDIA CUDA and x86_64 CPU | Colab Tesla T4 smoke and x86_64 CPU smoke JSONL | Smoke evidence only; 8B BF16 OOM on this T4; see [docs/BLOCKERS.md](docs/BLOCKERS.md) |
+| RTX 5060 context length, NF4, 30 measured runs | 64/96 records succeeded on 31 December 2026; every 8192-token record OOMed and is preserved | Not evidence that 8 GB VRAM handles long contexts |
+| RTX 5060 quantisation, INT8 + NF4, 30 measured runs | 64/64 records succeeded; INT8 spilled past the 8 GB device and decoded at 0.34 tok/s; 8B BF16 failed to load | Not a general INT8 verdict and not a BF16 measurement |
 | AMD ROCm and vLLM | Code, handoff scripts, and skip-not-pass tests ship | Still blocked; no AMD or vLLM host |
 
 Ten measured repetitions are exploratory. Thirty measured repetitions still do not make p95 a production tail-latency claim. Apple unified memory is not NVIDIA VRAM. MLX 4-bit is not bitsandbytes 4-bit.
@@ -111,7 +113,7 @@ uv run inference-bench report
 Read [reports/verification_report.md](reports/verification_report.md) for the commands that were actually executed on the publishing host.
 
 - Apple Silicon MLX: validated by real smoke, quantisation, and context-length runs on this M5 Max
-- NVIDIA CUDA: Colab Tesla T4 smoke JSONL exists for Qwen2.5-1.5B BF16 and Qwen3-8B NF4/INT8. Qwen3-8B BF16 OOMed on that 15 GB T4. The 30-run core matrix is still pending.
+- NVIDIA CUDA: Colab Tesla T4 smoke JSONL plus local RTX 5060 Laptop GPU (8 GB, Windows 11) 30-run JSONL for NF4 context length and INT8+NF4 quantisation. Qwen3-8B BF16 OOMed during load on both CUDA hosts, so the BF16 arm of the frozen matrix remains unmeasured.
 - AMD ROCm and vLLM: labelled adapters ship; they are not claimed as tested without hardware evidence
 - x86_64 CPU: Colab `x86_64` smoke JSONL exists. This Mac remains arm64 and is not itself an x86_64 baseline.
 - Cross-platform completion is not claimed. See [docs/BLOCKERS.md](docs/BLOCKERS.md)

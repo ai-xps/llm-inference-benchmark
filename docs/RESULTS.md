@@ -2,7 +2,7 @@
 
 These numbers come from append-only JSONL. Historical Apple 10-run files from 22–23 December 2026 stay unchanged. The 25 December 2026 Apple completion runs use new experiment IDs and 30 measured repetitions. Warm-up records are stored and excluded from the medians below. Full generated output: [../reports/benchmark_report.md](../reports/benchmark_report.md).
 
-Host: Apple M5 Max, 128 GB unified memory, macOS 27.3, arm64, MLX 0.33.0, MLX-LM 0.32.2. CUDA was unavailable. Neural Accelerator activation was not verified.
+Apple host: Apple M5 Max, 128 GB unified memory, macOS 27.3, arm64, MLX 0.33.0, MLX-LM 0.32.2. CUDA was unavailable on that host. Neural Accelerator activation was not verified. The Colab T4 and RTX 5060 sections below declare their own hosts.
 
 Prompt lengths landed one token under the requested targets and stayed inside the one-token tolerance: 127/128, 2047/2048, and 8191/8192.
 
@@ -114,11 +114,63 @@ Raw files:
 
 On this T4 smoke, NF4 decode was faster than INT8. bitsandbytes warned that INT8 matmul cast BF16 inputs to float16. These two-run medians are exploratory.
 
+## RTX 5060 Laptop GPU runs — 31 December 2026
+
+These runs were executed locally on 31 December 2026: NVIDIA GeForce RTX 5060 Laptop GPU, 8,546,484,224 bytes VRAM (7.96 GiB as reported by PyTorch), driver 610.74, CUDA runtime 12.8, torch 2.11.0+cu128 (Blackwell sm_120), transformers 5.25.1, bitsandbytes 0.51.0, Windows 11, Intel CPU with 20 logical cores, 16 GB system RAM. This is a consumer laptop GPU, not a data-centre card. These numbers are not comparable to the Apple MLX tables or the Colab T4 smokes.
+
+### RTX 5060 smokes
+
+Two warm-ups and two measured runs for the 1.5B smoke; one warm-up and two measured runs for the 8B probes. Two-run medians are exploratory.
+
+| Group | n | Median TTFT (ms) | Median client decode (tok/s) | Median end-to-end (ms) | Median CUDA peak memory |
+| --- | --- | --- | --- | --- | --- |
+| smoke-cuda / Qwen2.5-1.5B BF16 | 2 | 72.13 | 18.40 | 1759.44 | 2.90 GB |
+| smoke-cuda-8b-nf4 / bitsandbytes NF4 double quant | 2 | 642.75 | 1.80 | 17853.88 | 5.71 GB |
+| smoke-cuda-8b-int8 / bitsandbytes 8-bit | 2 | 3041.15 | 0.63 | 52111.37 | 8.96 GB |
+
+These smokes reuse the Colab experiment IDs, so the generated report groups T4 and RTX 5060 smoke records together. Per-host numbers come from the separate raw files:
+
+- `results/raw/smoke-cuda/20261231T111015Z_5a84c1e51323.jsonl`
+- `results/raw/smoke-cuda-8b-nf4/20261231T120603Z_4bdd637af0cd.jsonl`
+- `results/raw/smoke-cuda-8b-int8/20261231T120856Z_3d49289b135a.jsonl`
+
+### Qwen3-8B BF16 — did not load
+
+Both BF16 load attempts failed with CUDA OOM during weight load: the `configs/cuda-8b-bf16-probe.yaml` probe and the BF16 arm of the frozen `benchmarks/cuda_quantisation.yaml`, whose runner aborts the whole experiment on a model-load failure. No BF16 8B JSONL exists for this host. Details and exact error text: [../reports/cuda_8b_bf16_oom_rtx5060.txt](../reports/cuda_8b_bf16_oom_rtx5060.txt).
+
+### Quantisation on 8 GB — INT8 and NF4, 30 measured runs
+
+Because the frozen three-arm matrix aborts on the BF16 load failure, the INT8 and NF4 arms were re-run unchanged as `benchmarks/cuda_quantisation_8gb.yaml` (experiment ID `quantisation-cuda-8gb`), with the BF16 arm documented as an OOM instead of invented. Prompt `ctx-2048`, actual input 2047 tokens, output stopped at EOS at 68–73 tokens. Two warm-ups and 30 measured runs per arm. 64/64 records succeeded.
+
+| Quantisation | n | Median TTFT (ms) | Median client decode (tok/s) | Median end-to-end (ms) | Median CUDA peak memory | Median load time (s) |
+| --- | --- | --- | --- | --- | --- | --- |
+| NF4 double quant, BF16 compute | 30 | 2788.97 | 12.24 | 8659.87 | 7.30 GB | 29.7 |
+| INT8 (llm_int8_threshold 6.0) | 30 | 165375.55 | 0.34 | 365695.86 | 10.43 GB | 104.9 |
+
+`accelerator_memory_free_bytes` was 0 in every record of this experiment: both arms filled the card. The INT8 arm's median CUDA peak of 10.43 GB exceeds the 7.96 GiB device capacity without an OOM, which is consistent with the Windows driver spilling CUDA allocations into shared system memory; that spill is the most plausible explanation for the roughly 165-second TTFT and 0.34 tok/s decode, but the spill mechanism itself was not instrumented. On this 8 GB card the INT8 arm completed and is published, and it is not a usable configuration in practice. bitsandbytes again warned that INT8 matmul cast BF16 inputs to float16.
+
+Raw file: `results/raw/quantisation-cuda-8gb/20261231T131627Z_ce6386d86862.jsonl`
+
+### Context length on 8 GB — NF4, 30 measured runs, 8192 failed
+
+The frozen `benchmarks/cuda_context_length.yaml` (Qwen3-8B NF4, 128-token output cap) executed in full. 64 of 96 records succeeded; every `ctx-8192` record — 2 warm-ups and 30 measured — failed with `OutOfMemoryError` ("Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB"). The failures are preserved in the JSONL.
+
+| Requested input tokens | Actual input tokens | n | Median TTFT (ms) | Median client decode (tok/s) | Median end-to-end (ms) | Median CUDA peak memory |
+| --- | --- | --- | --- | --- | --- | --- |
+| 128 | 127 | 30 | 676.01 | 1.78 | 49610.47 | 5.72 GB |
+| 2048 | 2047 | 30 | 2833.23 | 1.84 | 41893.81 | 7.30 GB |
+| 8192 | — | 0 of 30 | — | — | — | OOM on every attempt |
+
+The NF4 `ctx-2048` cell appears in both RTX 5060 experiments with very different decode medians: 1.84 tok/s in this context-length run against 12.24 tok/s in the quantisation matrix, on the same host, model artefact, and prompt. The cause was not isolated — the runs happened at different times with different preceding GPU activity — so both results are published separately and are not averaged. This gap is itself evidence that single-experiment numbers on a memory-saturated 8 GB card are fragile.
+
+Raw file: `results/raw/context-length-cuda/20261231T121831Z_9a09210002cd.jsonl`
+
 ## What was not run
 
 - Experiment C, Qwen3-14B scaling, was optional and was not executed
-- Qwen3-8B BF16 CUDA generation, because the T4 OOMed during load
-- The frozen 30-run CUDA configs
+- Qwen3-8B BF16 CUDA generation: it OOMed during load on the 15 GB Colab T4 and on the 8 GB RTX 5060
+- The BF16 arm of the frozen 30-run `benchmarks/cuda_quantisation.yaml`; its INT8 and NF4 arms ran as `benchmarks/cuda_quantisation_8gb.yaml` on the RTX 5060
+- The `ctx-8192` cell of `benchmarks/cuda_context_length.yaml` produced only OOM failures on the RTX 5060
 - No ROCm generation run
 - No vLLM serving run
 - No Apple CPU run labelled as x86_64

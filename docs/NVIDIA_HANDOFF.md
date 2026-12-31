@@ -1,6 +1,6 @@
 # NVIDIA CUDA handoff
 
-This page is the runnable handoff for a genuine NVIDIA host. Colab T4 smoke evidence is recorded in [RESULTS.md](RESULTS.md) and [BLOCKERS.md](BLOCKERS.md). That smoke is not the 30-run core matrix.
+This page is the runnable handoff for a genuine NVIDIA host. Executed CUDA evidence is recorded in [RESULTS.md](RESULTS.md) and [BLOCKERS.md](BLOCKERS.md): Colab T4 smokes, and 31 December 2026 local RTX 5060 Laptop GPU (8 GB, Windows 11) runs covering smokes, the frozen 30-run NF4 context-length matrix (8192-token cells OOMed), and a 30-run INT8+NF4 quantisation matrix. The BF16 8B arm has not run on any CUDA host yet.
 
 No paid cloud GPU was booked. An operator must provide a real NVIDIA machine. A 24 GB VRAM host is a sensible target for Qwen3-8B BF16; actual fit depends on context, runtime overhead, and other processes.
 
@@ -54,8 +54,8 @@ Record all of the following before claiming NVIDIA validation:
 
 - device name, driver, CUDA runtime, VRAM
 - successful smoke JSONL with token-level decode events
-- BF16 and at least one explicit low-bit Qwen3-8B cell. On the Colab T4, 1.5B BF16 ran, 8B NF4 and INT8 ran, and 8B BF16 OOMed during load.
+- BF16 and at least one explicit low-bit Qwen3-8B cell. On the Colab T4 and the RTX 5060, 1.5B BF16 ran, 8B NF4 and INT8 ran, and 8B BF16 OOMed during load on both.
 - failures and OOMs preserved
 - memory labelled as CUDA allocated/reserved/VRAM, never Apple unified memory
 
-If any of those are missing, NVIDIA remains pending or blocked.
+The low-bit cells are measured at 30 runs on the RTX 5060. Because no CUDA host has loaded Qwen3-8B BF16, full NVIDIA validation of the three-arm matrix remains unclaimed; a roughly 24 GB VRAM host is still the sensible target for that arm.

@@ -1,0 +1,30 @@
+Qwen3-8B BF16 load probes on an NVIDIA RTX 5060 Laptop GPU (8 GB), 31 December 2026.
+
+Host: Windows 11, driver 610.74, torch 2.11.0+cu128 (Blackwell sm_120),
+bitsandbytes 0.51.0. The pinned snapshot was downloaded to models/Qwen3-8B.
+
+Two runs attempted the BF16 arm and both failed during weight load:
+
+1) Config: configs/cuda-8b-bf16-probe.yaml
+   Command exit: 1
+   Processed config snapshot: results/processed/smoke-cuda-8b-bf16/20261231T121400Z_aac6bb85979e_config.json
+   Environment snapshot: results/environment/20261231T121354Z_d2c829b827ee.json
+
+2) Config: benchmarks/cuda_quantisation.yaml (frozen three-arm matrix; BF16 is
+   the first arm, and the runner aborts the experiment on a model-load failure,
+   so the INT8 and NF4 arms of that file did not execute on this host)
+   Command exit: 1
+   Processed config snapshot: results/processed/quantisation-cuda/20261231T121616Z_f0817a82f88d_config.json
+   Environment snapshot: results/environment/20261231T121609Z_d2c829b827ee.json
+
+JSONL: none. The runner loads the model before the first request record is
+written, so these load failures did not produce JSONL rows.
+
+Observed error (identical wording in both runs):
+CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of
+7.96 GiB of which 0 bytes is free. Of the allocated memory 14.37 GiB is
+allocated by PyTorch, and 81.44 MiB is reserved by PyTorch but unallocated.
+
+Consequence: the INT8 and NF4 arms were re-run unchanged as
+benchmarks/cuda_quantisation_8gb.yaml (experiment_id quantisation-cuda-8gb)
+with the BF16 arm documented here instead of invented.

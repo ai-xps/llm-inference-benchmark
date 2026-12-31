@@ -1,0 +1,485 @@
+{
+  "record_count": 96,
+  "warmup_records": 6,
+  "failed_measured_runs": [
+    {
+      "run_id": "2a9b2cf4951844bc940938932360af82",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.06 GiB is allocated by PyTorch, and 327.17 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "ba6c41009a7340eabc27a3f4293716f1",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.28 GiB is allocated by PyTorch, and 98.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "69061ce2e9bd4a11b17bdd04a6c1b671",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.06 GiB is allocated by PyTorch, and 327.17 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "63c2f50e911b4e78ae2b38cee1583c0f",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.28 GiB is allocated by PyTorch, and 98.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "e28076d875154a6e9b604f2b48cbb910",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.06 GiB is allocated by PyTorch, and 327.17 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "91122e35ed9240e29cb3024dd4f668e7",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.28 GiB is allocated by PyTorch, and 98.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "c4ab36f5d674499d9df5b3078922beef",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 6.84 GiB is allocated by PyTorch, and 555.53 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "7b2b37f5e80d46c68ae91c8995f22e18",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.06 GiB is allocated by PyTorch, and 327.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "f4042a6a603246fc9aa10d22801c52b9",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.28 GiB is allocated by PyTorch, and 98.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "ec837a4d01174040a23fd850c4e9bcd9",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.06 GiB is allocated by PyTorch, and 327.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "6a22e5fccf524126b9764bcd8c9c22d6",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.28 GiB is allocated by PyTorch, and 98.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "86723dfd60c34f7e8da49bea01ad446a",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.06 GiB is allocated by PyTorch, and 327.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "ed6ddf2fd3954f5e865e4b5f14e5c7fb",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.28 GiB is allocated by PyTorch, and 98.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "6937600ff00747b9a4603280459fa43a",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.06 GiB is allocated by PyTorch, and 327.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "ed74860fbb6249238a7e790ca35f6c38",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.28 GiB is allocated by PyTorch, and 98.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "74dd8d5b5b9a41409ffc444f60967b9d",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.28 GiB is allocated by PyTorch, and 98.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "69943a7513d04490ac221a8789927e20",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.51 GiB is allocated by PyTorch, and 254.68 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "16021fa6445f460baafe67caa1cc1e84",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.73 GiB is allocated by PyTorch, and 282.48 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "6c1d6be3eebc4bff9e1b52f4ca4c6b25",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.51 GiB is allocated by PyTorch, and 510.69 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "98ee5da23f114dd5b14d9950f34e8187",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.73 GiB is allocated by PyTorch, and 282.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "59189b1544cb46a2b1f42ac6de4e0014",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.51 GiB is allocated by PyTorch, and 510.69 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "905da89f6f924bc4b6e827709bec5f80",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.73 GiB is allocated by PyTorch, and 282.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "a9cbb20028db4590994b74b7b8865ffa",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.51 GiB is allocated by PyTorch, and 510.69 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "de318631c9f5432e9fac84328694fe23",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.73 GiB is allocated by PyTorch, and 282.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "607bd643280e44b9b30cefa7d92406ac",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.73 GiB is allocated by PyTorch, and 282.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "9ede3ffbb53e42b8a65e35f1a74ec2fe",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.95 GiB is allocated by PyTorch, and 54.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "276b4f055309472bafaf6f01fd8a92f5",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 8.18 GiB is allocated by PyTorch, and 209.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "a586e05d9d1c4811a37617a981eb2bdf",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.95 GiB is allocated by PyTorch, and 438.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "b58b2998d74543778ddd1c51b5abb882",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 8.18 GiB is allocated by PyTorch, and 209.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "run_id": "7377bab7774b4e6686568fcbf283c207",
+      "experiment_id": "context-length-cuda",
+      "error_type": "OutOfMemoryError",
+      "error_message": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 7.96 GiB of which 0 bytes is free. Of the allocated memory 7.95 GiB is allocated by PyTorch, and 438.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    }
+  ],
+  "groups": [
+    {
+      "experiment_id": "context-length-cuda",
+      "backend": "transformers",
+      "model_id": "Qwen/Qwen3-8B",
+      "quant_bits": 4,
+      "prompt_id": "ctx-128",
+      "requested_input_tokens": 128,
+      "successful_measured_runs": 30,
+      "run_ids": [
+        "4616a0b047524700bc5bd0522841ec6f",
+        "ada3993733104832b5a204465783a1a2",
+        "ebe49d1c6eef440cad2015d3676d9b01",
+        "543ac6c7484b45018f40523c14b78a74",
+        "7a4813a37a9c4aa2b966843883f848df",
+        "07071ac1f2164703be012368a23705a3",
+        "fcae4f305116406195c2c59d4e94811d",
+        "ca3a7d2c93884210a8fd62cd99f1551f",
+        "189b86ebb2f74a7c9349feacf3d92720",
+        "d90088979f254403bc6155416109cbaf",
+        "7273a6c626a141cf8f58388341a74284",
+        "25e3609017fe47cea51bd4becec57e92",
+        "65832729808d4dbaabdc7834656bc26d",
+        "9167fa1170c74ea29f4e9d5e3b643f78",
+        "b33dac176f964c768edd590990939495",
+        "c65fcd0437ef405c8cb43555fd2efe4f",
+        "437d5b576c714f7690d30c723c09b785",
+        "cbe59472e335431c96da3e042f901e27",
+        "ff9769276a6a4f20952262da5816b937",
+        "0d836dfe16304d40bf78064cee113ed0",
+        "dc3b769aecc64c8f824ad6d4b48e79f5",
+        "c189fbb55058493b902120532b60e059",
+        "2241a1c5e9de4f82bc3ae55a3a3ae9f5",
+        "3f53ad8c0ba74487afcb7fcae5a5566a",
+        "346eea99e6704c27acaa0dc22f92b1a6",
+        "836c56259a7d4166adc1d239956e4c4f",
+        "e7e03399361a4e5cb98f9a4cce1b4c95",
+        "96b69879ee654b0ab8c13561a3eb1904",
+        "19c182713b0c45da9006cf425c82decb",
+        "a25169b6ef75492c8a531f058df7e2ec"
+      ],
+      "metrics": {
+        "ttft_ms": {
+          "n": 30,
+          "mean": 684.5835466666667,
+          "median": 676.0110999999999,
+          "p50": 676.0110999999999,
+          "p95": 830.2113799999997,
+          "stdev": 115.98259287528877,
+          "min": 538.3525,
+          "max": 1178.2965,
+          "iqr": 94.83185000000003,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        },
+        "prefill_tps_runtime": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "iqr": null,
+          "p95_exploratory": true
+        },
+        "decode_tps_client": {
+          "n": 30,
+          "mean": 1.7740129120215424,
+          "median": 1.7781507780265833,
+          "p50": 1.7781507780265833,
+          "p95": 1.8616669512465822,
+          "stdev": 0.06567299165490463,
+          "min": 1.6426061618061623,
+          "max": 1.8850808721686771,
+          "iqr": 0.11548385024407892,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        },
+        "decode_tps_runtime": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "iqr": null,
+          "p95_exploratory": true
+        },
+        "e2e_latency_ms": {
+          "n": 30,
+          "mean": 49793.565729999995,
+          "median": 49610.4669,
+          "p50": 49610.4669,
+          "p95": 52812.66811,
+          "stdev": 1875.2145739270652,
+          "min": 46776.24,
+          "max": 53671.4043,
+          "iqr": 3293.5529249999963,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        },
+        "load_time_ms": {
+          "n": 30,
+          "mean": 94532.66800000002,
+          "median": 94532.668,
+          "p50": 94532.668,
+          "p95": 94532.668,
+          "stdev": 1.480068393620918e-11,
+          "min": 94532.668,
+          "max": 94532.668,
+          "iqr": 0.0,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        },
+        "process_rss_peak_bytes": {
+          "n": 30,
+          "mean": 1830490794.6666667,
+          "median": 1805463552.0,
+          "p50": 1805463552.0,
+          "p95": 1956464844.8,
+          "stdev": 57213898.63273236,
+          "min": 1804673024.0,
+          "max": 1956581376.0,
+          "iqr": 339968.0,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        },
+        "backend_memory_peak_bytes": {
+          "n": 30,
+          "mean": 6141319168.0,
+          "median": 6141319168.0,
+          "p50": 6141319168.0,
+          "p95": 6141319168.0,
+          "stdev": 0.0,
+          "min": 6141319168.0,
+          "max": 6141319168.0,
+          "iqr": 0.0,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        }
+      },
+      "memory_label": "CUDA allocated/reserved memory (device VRAM)"
+    },
+    {
+      "experiment_id": "context-length-cuda",
+      "backend": "transformers",
+      "model_id": "Qwen/Qwen3-8B",
+      "quant_bits": 4,
+      "prompt_id": "ctx-2048",
+      "requested_input_tokens": 2048,
+      "successful_measured_runs": 30,
+      "run_ids": [
+        "50851668004947a5b97b916db4396b29",
+        "3fa60369d2c34961ad8c0d43553b5009",
+        "9171c3e95c38446f872192de71b99410",
+        "f25e49acca61492ab43ff4b2328e19ee",
+        "e61994f8b9b345b58f2babca1d0c0ae8",
+        "ce99b3f19f18425e9c69450d8f7d79c1",
+        "f8a41461723643ef9e5c49752436eb09",
+        "d88c41b43c4c40fca0299ccb8e753e6d",
+        "c15f9e8d9e7c492094fa804c72175823",
+        "0845b2a50d2b4e5c9ae1dd59177e0725",
+        "1005c8713c444d4cad063ec80406530f",
+        "140d9b6c16cc44e084cff713ff4f7ba6",
+        "c72dc30c9970491baf926d9d4871566b",
+        "936e6d4f9f60447eadbe7e4623d444c3",
+        "5c223e89b0ca4e3891667f0cec168080",
+        "63d419b134054b1bb0c8ce808359d7c8",
+        "a6a3e6522036403f82928c2cf97ba3c0",
+        "f5315a153823423f98d61075ce62ee18",
+        "70e0c1c5f34e4da5b6548b2c540e4566",
+        "34b25dd55e7a4bc3b64850e24978f188",
+        "6dd60109c0bc4ef3b986af67da3a6f00",
+        "f8cb562a67874cea9057fe1b8ec0a9c3",
+        "346c5f0337e94f5fa47b023b7f37fc5b",
+        "56f0fb35a9b14936b3730d97f2295a7a",
+        "5c1059f1d7a94b79841886a2389390e2",
+        "1bea4cd5bdb9475d852a920000e09a04",
+        "f709c6e6bace4892a080828807633bde",
+        "14c159c4270049e5834b11f9c5ec271f",
+        "97279837da874776a5658ba7ea91017f",
+        "222fd8b807d14461bceb18ca239f797e"
+      ],
+      "metrics": {
+        "ttft_ms": {
+          "n": 30,
+          "mean": 2814.7445000000002,
+          "median": 2833.23225,
+          "p50": 2833.23225,
+          "p95": 2850.258205,
+          "stdev": 73.93947733840065,
+          "min": 2523.5555,
+          "max": 2856.0889,
+          "iqr": 18.413250000000062,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        },
+        "prefill_tps_runtime": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "iqr": null,
+          "p95_exploratory": true
+        },
+        "decode_tps_client": {
+          "n": 30,
+          "mean": 1.836566252491339,
+          "median": 1.8437518422522783,
+          "p50": 1.8437518422522783,
+          "p95": 1.8863136665213076,
+          "stdev": 0.03234023110441908,
+          "min": 1.7772915897895485,
+          "max": 1.8872034734818688,
+          "iqr": 0.05259248914537573,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        },
+        "decode_tps_runtime": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "iqr": null,
+          "p95_exploratory": true
+        },
+        "e2e_latency_ms": {
+          "n": 30,
+          "mean": 42032.04867666667,
+          "median": 41893.813500000004,
+          "p50": 41893.813500000004,
+          "p95": 43096.56043,
+          "stdev": 700.3074818028733,
+          "min": 40980.0921,
+          "max": 43349.1594,
+          "iqr": 1129.7981500000024,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        },
+        "load_time_ms": {
+          "n": 30,
+          "mean": 94532.66800000002,
+          "median": 94532.668,
+          "p50": 94532.668,
+          "p95": 94532.668,
+          "stdev": 1.480068393620918e-11,
+          "min": 94532.668,
+          "max": 94532.668,
+          "iqr": 0.0,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        },
+        "process_rss_peak_bytes": {
+          "n": 30,
+          "mean": 1875243008.0,
+          "median": 1875238912.0,
+          "p50": 1875238912.0,
+          "p95": 1875308544.0,
+          "stdev": 50061.651546729925,
+          "min": 1875148800.0,
+          "max": 1875308544.0,
+          "iqr": 69632.0,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        },
+        "backend_memory_peak_bytes": {
+          "n": 30,
+          "mean": 7842763264.0,
+          "median": 7842763264.0,
+          "p50": 7842763264.0,
+          "p95": 7842763264.0,
+          "stdev": 0.0,
+          "min": 7842763264.0,
+          "max": 7842763264.0,
+          "iqr": 0.0,
+          "p95_exploratory": true,
+          "p95_note": "p95 remains sensitive to sample size and runtime conditions."
+        }
+      },
+      "memory_label": "CUDA allocated/reserved memory (device VRAM)"
+    }
+  ],
+  "notes": [
+    "Warm-up records are excluded from summary statistics.",
+    "Missing metrics remain absent from summaries rather than being treated as zero.",
+    "p95 from ten or fewer runs is exploratory."
+  ]
+}

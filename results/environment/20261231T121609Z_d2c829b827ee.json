@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-12-31T12:16:08.729669+00:00",
+  "host_id": "d2c829b827eeb48755e8d2ee3f5bdf6567f2f75bc1100d3a44ce7daaf7a07ea6",
+  "os_name": "Windows",
+  "os_version": "11",
+  "arch": "AMD64",
+  "python_version": "3.12.10",
+  "python_executable": "python.exe",
+  "cpu_count": 20,
+  "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "chip": null,
+  "git": {
+    "git_commit": "0a762973d6bbb40cef5379853d99030da9300cb0",
+    "git_dirty": true
+  },
+  "memory_total_bytes": 16873545728,
+  "memory_available_bytes": 6561300480,
+  "disk_total_bytes": 1021821579264,
+  "disk_free_bytes": 624465596416,
+  "mlx": {
+    "mlx_importable": false,
+    "mlx_lm_importable": false,
+    "metal_available": null,
+    "mlx_version": null,
+    "mlx_lm_version": null
+  },
+  "cuda": {
+    "torch_importable": true,
+    "cuda_available": true,
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "vram_total_bytes": 8546484224,
+    "driver": "610.74",
+    "cuda_runtime": "12.8",
+    "torch_version": "2.11.0+cu128",
+    "hip_version": null
+  },
+  "rocm": {
+    "available": false,
+    "device_name": null
+  },
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.25.1",
+    "numpy": "2.3.5",
+    "psutil": "7.2.2",
+    "bitsandbytes": "0.51.0",
+    "vllm": null
+  },
+  "neural_accelerator": {
+    "macos_26_2_or_later": false,
+    "mlx_importable": false,
+    "activation_verified": false,
+    "note": "macOS version and MLX import are recorded. Neural Accelerator use is not claimed unless a later runtime probe verifies it."
+  }
+}

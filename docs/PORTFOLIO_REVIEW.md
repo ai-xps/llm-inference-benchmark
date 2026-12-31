@@ -40,7 +40,13 @@ From 22–23 December 2026 on an Apple M5 Max:
 - 25 December 2026 quantisation completion: 96/96 records, 30 measured runs per cell. Median client decode about 32.6 tok/s at BF16, 60.0 tok/s at 8-bit, and 102.3 tok/s at 4-bit
 - 25 December 2026 context-length completion: 96/96 records. Median TTFT rose from about 55 ms at 128 tokens to about 2751 ms at 8192 tokens
 
-These figures are host-specific. They are not a universal Apple-versus-NVIDIA ranking.
+From 31 December 2026 on a local NVIDIA RTX 5060 Laptop GPU (8 GB VRAM, Windows 11):
+
+- Smokes: 1.5B BF16, 8B NF4, and 8B INT8 all succeeded; 8B BF16 failed to load and the OOM is preserved
+- Context length, NF4, 30 measured runs: 128 and 2048 tokens succeeded; every 8192-token record OOMed
+- Quantisation, 30 measured runs: NF4 decoded at about 12.2 tok/s inside 8 GB; INT8 spilled past the device into shared memory and decoded at about 0.34 tok/s
+
+These figures are host-specific. They are not a universal Apple-versus-NVIDIA ranking, and the RTX 5060 numbers are a memory-saturated 8 GB laptop result, not a data-centre CUDA result.
 
 ## What a reviewer should not conclude
 

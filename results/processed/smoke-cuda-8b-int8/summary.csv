@@ -1,2 +1,2 @@
 experiment_id,backend,model_id,quant_bits,prompt_id,requested_input_tokens,successful_measured_runs,ttft_ms_median,decode_tps_client_median,e2e_latency_ms_median,backend_memory_peak_bytes_median
-smoke-cuda-8b-int8,transformers,Qwen/Qwen3-8B,8,smoke-128,128,2,331.2439525,4.313220946154781,7522.324399,9621689344.0
+smoke-cuda-8b-int8,transformers,Qwen/Qwen3-8B,8,smoke-128,128,4,1652.0686099999998,2.4294563887980005,29825.514782,9621388800.0
