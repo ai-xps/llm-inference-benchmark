@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Measured local LLM inference on Apple Silicon, a Colab Tesla T4, and an 8 GB RTX 5060 laptop GPU. Hosts stay separate.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>LLM Inference Benchmark · Hosts stay separate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#hosts">Skip to measurements</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#"><span aria-hidden="true">tok/s</span> Inference Benchmark</a>
+      <nav aria-label="Page">
+        <a href="#hosts">Hosts</a>
+        <a href="#limits">Limits</a>
+        <a class="repo" href="https://github.com/ai-xps/llm-inference-benchmark">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap intro">
+      <div class="eyebrow">Systems measurement &nbsp; / &nbsp; Local inference</div>
+      <h1>A number belongs<br>to <em>one host.</em></h1>
+      <div class="summary">
+        <p>Time to first token, decode speed, latency and memory were measured on three machines. Apple unified memory is not NVIDIA VRAM. MLX 4-bit is not bitsandbytes NF4.</p>
+        <strong>Teaching benchmark · Not a hardware ranking</strong>
+      </div>
+    </div>
+
+    <section class="wrap" id="hosts" aria-labelledby="hosts-title">
+      <div class="sectionbar"><h2 id="hosts-title">Inspect one host</h2><span>01 / Recorded JSONL</span></div>
+      <fieldset>
+        <legend class="sr">Select a measured host</legend>
+        <input class="sr" type="radio" name="host" id="apple" checked>
+        <label for="apple">Apple M5 Max</label>
+        <input class="sr" type="radio" name="host" id="t4">
+        <label for="t4">Colab Tesla T4</label>
+        <input class="sr" type="radio" name="host" id="rtx">
+        <label for="rtx">RTX 5060 · 8 GB</label>
+
+        <article data-host="apple">
+          <p class="note">25 December 2026. Apple M5 Max, 128 GB unified memory, MLX 0.33.0. Qwen3-8B, 30 measured runs. Memory is MLX allocator memory, not dedicated VRAM.</p>
+          <table>
+            <thead><tr><th>Quantisation · 2048-token prompt</th><th class="num">TTFT ms</th><th class="num">Decode tok/s</th><th class="num">Peak memory</th></tr></thead>
+            <tbody>
+              <tr><td>BF16</td><td class="num">562.48</td><td class="num">32.61</td><td class="num">17.57 GB</td></tr>
+              <tr><td>8-bit affine</td><td class="num">590.64</td><td class="num">60.02</td><td class="num">9.70 GB</td></tr>
+              <tr><td>4-bit affine</td><td class="num">556.91</td><td class="num">102.34</td><td class="num">5.61 GB</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="margin-top:1rem">Context length, MLX 4-bit: median TTFT rose from 55.20 ms at 128 tokens to 2751.38 ms at 8192 tokens. 96/96 records succeeded.</p>
+        </article>
+
+        <article data-host="t4">
+          <p class="note">23 December 2026. Colab Tesla T4, 15 GB VRAM. Smoke checks only: two measured runs. Not the 30-run core protocol.</p>
+          <table>
+            <thead><tr><th>Smoke</th><th class="num">TTFT ms</th><th class="num">Decode tok/s</th><th class="num">CUDA peak</th></tr></thead>
+            <tbody>
+              <tr><td>Qwen2.5-1.5B BF16</td><td class="num">135.12</td><td class="num">18.11</td><td class="num">3.11 GB</td></tr>
+              <tr><td>Qwen3-8B NF4</td><td class="num">777.06</td><td class="num">9.01</td><td class="num">6.23 GB</td></tr>
+              <tr><td>Qwen3-8B INT8</td><td class="num">331.24</td><td class="num">4.31</td><td class="num">9.62 GB</td></tr>
+              <tr><td>Qwen3-8B BF16</td><td class="num fail" colspan="3">Did not load · CUDA OOM</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article data-host="rtx">
+          <p class="note">31 December 2026. NVIDIA GeForce RTX 5060 Laptop GPU, 8 GB, Windows 11, torch 2.11.0+cu128. Consumer laptop GPU, not a data-centre card.</p>
+          <table>
+            <thead><tr><th>30-run cell</th><th class="num">TTFT ms</th><th class="num">Decode tok/s</th><th class="num">CUDA peak</th></tr></thead>
+            <tbody>
+              <tr><td>Qwen3-8B NF4 · 2048 tokens</td><td class="num">2788.97</td><td class="num">12.24</td><td class="num">7.30 GB</td></tr>
+              <tr><td>Qwen3-8B INT8 · 2048 tokens</td><td class="num">165375.55</td><td class="num">0.34</td><td class="num">10.43 GB</td></tr>
+              <tr><td>NF4 context · 128 tokens</td><td class="num">676.01</td><td class="num">1.78</td><td class="num">5.72 GB</td></tr>
+              <tr><td>NF4 context · 2048 tokens</td><td class="num">2833.23</td><td class="num">1.84</td><td class="num">7.30 GB</td></tr>
+              <tr><td>NF4 context · 8192 tokens</td><td class="num fail" colspan="3">0 of 30 · CUDA OOM on every attempt</td></tr>
+              <tr><td>Qwen3-8B BF16</td><td class="num fail" colspan="3">Did not load · CUDA OOM</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="margin-top:1rem">INT8 filled the card. Median CUDA peak 10.43 GB exceeds the 7.96 GiB device, which is consistent with Windows spilling into shared system memory. The same NF4 2048-token cell decoded at 12.24 tok/s in the quantisation matrix and 1.84 tok/s in the context-length matrix. Those runs stay separate.</p>
+        </article>
+      </fieldset>
+      <div class="caption">Figures are medians from append-only JSONL. Warm-up records are excluded.
+        <a href="https://github.com/ai-xps/llm-inference-benchmark/blob/main/docs/RESULTS.md">Full tables ↗</a></div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <div class="sectionbar"><h2>What the 8 GB card could not do</h2><span>02 / RTX 5060 · 31 Dec 2026</span></div>
+        <div class="results">
+          <div><small>NF4 decode · quantisation matrix</small><b>12.24</b><p>tok/s · 30 measured runs · 7.30 GB peak</p></div>
+          <div><small>INT8 decode · same matrix</small><b>0.34</b><p>tok/s · spilled past 8 GB · not a usable setting</p></div>
+          <div>
+            <p>Qwen3-8B BF16 never loaded. Every 8192-token NF4 request OOMed. This host is <strong>not</strong> fully NVIDIA-validated.</p>
+            <a href="https://github.com/ai-xps/llm-inference-benchmark/blob/main/reports/cuda_8b_bf16_oom_rtx5060.txt">Read the OOM record ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap limits" id="limits">
+      <div class="sectionbar"><h2>How to read the evidence</h2><span>03 / Limits</span></div>
+      <details open>
+        <summary>Why are the hosts not ranked against each other?</summary>
+        <p>A comparison is direct only when host, backend, revision, tokenizer, prompt, generation settings and metric definition match. Apple MLX, Colab T4 and the RTX 5060 fail that test. The tables stay on separate boards.</p>
+      </details>
+      <details>
+        <summary>Does 30 runs make p95 a production claim?</summary>
+        <p>No. Thirty measured repetitions still leave p95 exploratory. The protocol asks for at least 100 observations before treating p95 as a tail-latency estimate.</p>
+      </details>
+      <details>
+        <summary>What is still unclaimed?</summary>
+        <p>Qwen3-8B BF16 on CUDA, AMD ROCm, and vLLM. Cross-platform completion is not claimed. <a href="https://github.com/ai-xps/llm-inference-benchmark/blob/main/docs/BLOCKERS.md">Blockers ↗</a></p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap bar">
+    <span>AI-XPS · Local systems benchmark</span>
+    <a href="https://github.com/ai-xps/llm-inference-benchmark/blob/main/docs/limitations.md">Limitations ↗</a>
+  </footer>
+</body>
+</html>

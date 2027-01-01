@@ -11,7 +11,7 @@ A reproducible local benchmark for open-weight language-model inference on Apple
 
 This is a systems measurement project. It is a local research and portfolio tool. It is not a hosted service, not a production serving platform, and not a claim that one accelerator family is universally faster than another.
 
-**Reviewing this project?** Start with the [10-minute portfolio review](docs/PORTFOLIO_REVIEW.md). For aim, objectives, scope, and success criteria, read [docs/PROJECT.md](docs/PROJECT.md).
+**Reviewing this project?** Start with the [live host walkthrough](https://ai-xps.github.io/llm-inference-benchmark/) or the [10-minute portfolio review](docs/PORTFOLIO_REVIEW.md). For aim, objectives, scope, and success criteria, read [docs/PROJECT.md](docs/PROJECT.md).
 
 ## Aim
 

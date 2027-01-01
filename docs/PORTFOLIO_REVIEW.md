@@ -4,11 +4,12 @@ This page is the short public walkthrough. It is written so a reviewer can see t
 
 ## What to look at
 
-1. **Aim.** Measure local inference with documented timing and preserved raw records. [PROJECT.md](PROJECT.md)
-2. **Architecture.** Shared runner, hardware adapters, append-only JSONL. [architecture.md](architecture.md)
-3. **Results.** Real MLX smoke, quantisation, and context-length runs. [RESULTS.md](RESULTS.md)
-4. **Limits.** Unified memory is not VRAM. Ten-run and 30-run p95 figures remain exploratory. [limitations.md](limitations.md)
-5. **Evidence.** Commands that actually ran. [../reports/verification_report.md](../reports/verification_report.md)
+1. **Live page.** Host-separated measurements. [https://ai-xps.github.io/llm-inference-benchmark/](https://ai-xps.github.io/llm-inference-benchmark/)
+2. **Aim.** Measure local inference with documented timing and preserved raw records. [PROJECT.md](PROJECT.md)
+3. **Architecture.** Shared runner, hardware adapters, append-only JSONL. [architecture.md](architecture.md)
+4. **Results.** Real MLX smoke, quantisation, and context-length runs. [RESULTS.md](RESULTS.md)
+5. **Limits.** Unified memory is not VRAM. Ten-run and 30-run p95 figures remain exploratory. [limitations.md](limitations.md)
+6. **Evidence.** Commands that actually ran. [../reports/verification_report.md](../reports/verification_report.md)
 
 ## What was built
 
